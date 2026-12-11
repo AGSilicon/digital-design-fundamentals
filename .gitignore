@@ -21,3 +21,7 @@
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated course website
+/.course-src/
+/site/

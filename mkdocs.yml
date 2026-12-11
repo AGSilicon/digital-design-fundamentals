@@ -1,0 +1,47 @@
+site_name: Digital Design Fundamentals
+site_description: A visual course in digital logic, timing, and Verilog.
+site_url: https://agsilicon.github.io/digital-design-fundamentals/
+repo_url: https://github.com/AGSilicon/digital-design-fundamentals
+repo_name: AGSilicon/digital-design-fundamentals
+edit_uri: edit/main/
+docs_dir: .course-src
+site_dir: site
+strict: true
+
+theme:
+  name: material
+  palette:
+    scheme: default
+    primary: teal
+    accent: deep orange
+  features:
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - content.action.edit
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+      toc_depth: 2
+
+nav:
+  - Course home: README.md
+  - Number Systems: 01_Number_Systems/README.md
+  - Boolean Algebra: 02_Boolean_Algebra/README.md
+  - Logic Gates: 03_Logic_Gates/README.md
+  - Combinational Logic: 04_Combinational_Logic/README.md
+  - Sequential Logic: 05_Sequential_Logic/README.md
+  - Finite State Machines: 06_Finite_State_Machines/README.md
+  - Timing Analysis: 07_Timing_Analysis/README.md
+  - Mini Projects: 08_Mini_Projects/README.md
+  - Maintaining the course: docs/README.md

@@ -538,6 +538,10 @@ depending on the timing analysis.
 
 # 14. Setup Time
 
+![Timing diagram highlighting the setup window before the capture edge and the hold window after it](../images/setup-hold-window.svg)
+
+D stays stable through both shaded windows. Q changes after the capture edge by the clock-to-Q delay.
+
 Setup time is the minimum time before the active clock edge during which the data input must remain stable.
 
 ```text
@@ -667,6 +671,10 @@ The clock defines when data is launched and captured.
 ---
 
 # 21. Launch and Capture Flip-Flops
+
+![The launch flip-flop drives combinational logic, whose result feeds the capture flip-flop](../images/timing-path.svg)
+
+Setup checks the latest arrival for the intended capture edge. Hold checks the earliest arrival of newly launched data against the capture register’s hold window.
 
 Consider:
 

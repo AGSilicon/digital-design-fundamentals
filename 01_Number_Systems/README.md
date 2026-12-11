@@ -202,6 +202,10 @@ Applications
 
 # 6. Number System Conversion
 
+![Flowchart showing repeated division by two and reading the remainders in reverse order](../images/binary-conversion.svg)
+
+For decimal 25, the remainders are 1, 0, 0, 1, 1 in collection order. Read them from last to first to get 11001₂.
+
 ## Decimal → Binary
 
 Method
@@ -451,6 +455,15 @@ Advantages
 ---
 
 # 11. Overflow
+
+### Read the bits using the intended signedness
+
+| 4-bit addition | Stored bits | Unsigned interpretation | Two’s-complement interpretation |
+| --- | --- | --- | --- |
+| `1111 + 0001` | `0000` | 15 + 1 wraps to 0 | −1 + 1 = 0 |
+| `0111 + 0001` | `1000` | 7 + 1 = 8 | 7 + 1 overflows the −8 to +7 range |
+
+An unsigned carry-out indicates unsigned overflow. For two’s-complement addition, signed overflow occurs when equal-sign operands produce a stored result with the opposite sign.
 
 Overflow occurs when the result cannot be represented using the available number of bits.
 

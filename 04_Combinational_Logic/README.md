@@ -784,6 +784,10 @@ Data Selector
 
 # 20. 2:1 Multiplexer
 
+![Gate-level MUX implementation with D0 AND NOT S and D1 AND S feeding an OR gate](../images/mux-gates.svg)
+
+Trace the select signal in both directions. When S = 0, the upper AND passes D₀ and the lower AND outputs 0. When S = 1, the lower AND passes D₁ and the upper AND outputs 0.
+
 A 2:1 MUX has:
 
 * 2 data inputs
@@ -1501,6 +1505,10 @@ EQ =
 ---
 
 # 43. Half Adder
+
+![A and B each branch to an XOR gate for Sum and an AND gate for Carry](../images/half-adder.svg)
+
+Test A = B = 1. The XOR outputs 0 and the AND outputs 1. Read the two-bit result as `{Carry, Sum} = 10₂`.
 
 A half adder adds two one-bit binary numbers.
 

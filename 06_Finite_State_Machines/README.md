@@ -1538,6 +1538,18 @@ The next `1` completes:
 
 # 49. Overlapping Sequence Detector
 
+![Mealy state diagram for overlapping 101, with a detection output on the S2 to S1 transition](../images/mealy-101.svg)
+
+Each arrow is labeled `input / detection`. The three states track the longest prefix of `101` seen at the end of the input so far.
+
+| Current state | Input 0 → next / output | Input 1 → next / output |
+| --- | --- | --- |
+| S₀ · no prefix | S₀ / 0 | S₁ / 0 |
+| S₁ · seen `1` | S₂ / 0 | S₁ / 0 |
+| S₂ · seen `10` | S₀ / 0 | S₁ / 1 |
+
+Try `10101` from reset. The outputs are `0, 0, 1, 0, 1`. The final `1` of the first match is retained as the prefix of the next match.
+
 An overlapping detector allows part of a detected sequence to be reused.
 
 Pattern:

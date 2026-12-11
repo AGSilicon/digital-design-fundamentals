@@ -30,37 +30,20 @@ The goal is to build a strong foundation for:
 
 ---
 
-## Repository Structure
-
-```
-digital-design-fundamentals/
-
-├── docs/
-├── images/
-├── 01_Number_Systems/
-├── 02_Boolean_Algebra/
-├── 03_Logic_Gates/
-├── 04_Combinational_Logic/
-├── 05_Sequential_Logic/
-├── 06_Finite_State_Machines/
-├── 07_Timing_Analysis/
-└── 08_Mini_Projects/
-```
-
----
-
 ## Learning Roadmap
 
-- [ ] Number Systems
-- [ ] Boolean Algebra
-- [ ] Logic Gates
-- [ ] Combinational Logic
-- [ ] Sequential Logic
-- [ ] Finite State Machines
-- [ ] Timing Analysis
-- [ ] Mini Projects
+| Chapter | What you will learn |
+| --- | --- |
+| [1. Number Systems](01_Number_Systems/README.md) | Read binary and hexadecimal, convert bases, and work with signed values. |
+| [2. Boolean Algebra](02_Boolean_Algebra/README.md) | Write expressions, use truth tables, and simplify logic with K-maps. |
+| [3. Logic Gates](03_Logic_Gates/README.md) | Read gate symbols and turn expressions into circuits. |
+| [4. Combinational Logic](04_Combinational_Logic/README.md) | Trace signals through multiplexers and adders. |
+| [5. Sequential Logic](05_Sequential_Logic/README.md) | Read clocked waveforms and reason about latches, flip-flops, and counters. |
+| [6. Finite State Machines](06_Finite_State_Machines/README.md) | Use state diagrams and transition tables to design controllers. |
+| [7. Timing Analysis](07_Timing_Analysis/README.md) | Identify setup and hold windows and calculate timing slack. |
+| [8. Mini Projects](08_Mini_Projects/README.md) | Build and simulate a counter with a self-checking testbench. |
 
----
+Start with Chapter 1, or use the website search to jump to a topic. Each chapter's section index links to definitions, worked examples, and practice questions.
 
 ## Tools
 
@@ -82,3 +65,7 @@ Building Silicon • RTL Design • FPGA • ASIC • Verification
 ---
 
 ⭐ If you find this repository useful, consider giving it a star.
+
+## Maintaining the course
+
+The chapter Markdown files are the source for both GitHub and the course website. See the [website maintenance guide](docs/README.md) for publishing and editing.

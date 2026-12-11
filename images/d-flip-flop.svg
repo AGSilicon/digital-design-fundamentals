@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 259">
+<rect width="100%" height="100%" rx="12" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif" font-size="14" fill="#15334a">
+<path d="M212.0 36 V211" stroke="#967249" stroke-dasharray="5 4"/>
+<path d="M436.0 36 V211" stroke="#967249" stroke-dasharray="5 4"/>
+<text x="22" y="66">CLK</text>
+<path d="M100.0 73 H212.0 V51 H324.0 V73 H436.0 V51 H548.0 V73 H660.0 V73" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="125">D</text>
+<path d="M100.0 132 H156.0 V110 H268.0 V132 H492.0 V110 H660.0 V110" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="184">Q</text>
+<path d="M100.0 191 H228.8 V169 H452.8 V191 H660.0 V191" fill="none" stroke="#057366" stroke-width="3"/>
+<path d="M100 222 H660" stroke="#34556a"/>
+<path d="M212.0 218 v8" stroke="#34556a"/>
+<text x="212.0" y="244" text-anchor="middle">edge 1</text>
+<path d="M436.0 218 v8" stroke="#34556a"/>
+<text x="436.0" y="244" text-anchor="middle">edge 2</text>
+<path d="M660.0 218 v8" stroke="#34556a"/>
+<text x="660.0" y="244" text-anchor="middle">time →</text>
+</g></svg>

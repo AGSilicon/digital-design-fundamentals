@@ -1121,6 +1121,10 @@ This makes JK flip-flops useful for counter designs.
 
 # 28. D Flip-Flop
 
+![A positive-edge clock samples D as 1 at the first edge and 0 at the second edge](../images/d-flip-flop.svg)
+
+Assume Q starts at 0. At the first rising edge D is 1, so Q becomes 1 after clock-to-Q delay. D falls between edges, but Q holds the sampled value until the second rising edge.
+
 The D flip-flop is one of the most important storage elements in digital design.
 
 Input:

@@ -651,6 +651,10 @@ XNOR is commonly used in:
 
 # 16. Summary of Basic Gates
 
+![Eight logic symbols with labeled inputs and outputs for AND, OR, NOT, NAND, NOR, XOR, XNOR and buffer](../images/gate-symbols.svg)
+
+A small circle at the output indicates inversion. XOR adds a curved line on the input side of the OR symbol.
+
 | Gate   | Expression | Output `1` When           |
 | ------ | ---------- | ------------------------- |
 | AND    | `AB`       | All inputs are `1`        |
@@ -1281,6 +1285,10 @@ These are physical characteristics of digital signals.
 ---
 
 # 33. Gate Delay
+
+![Inverter waveform showing Y falling shortly after A rises and Y rising shortly after A falls](../images/gate-delay.svg)
+
+The horizontal gap between an input transition and the corresponding output transition is the propagation delay in this simplified waveform. An inverter can have different rise and fall propagation delays.
 
 Gate delay is the time between a change at the input and the corresponding change at the output.
 

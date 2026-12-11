@@ -1537,6 +1537,17 @@ Y = B
 
 # 46. 3-Variable K-Map
 
+### Worked example with wraparound
+
+For `F(A,B,C) = Σm(0,2,4,6)`, use A for the rows and BC for the columns.
+
+| A ↓ / BC → | **00** | 01 | 11 | **10** |
+| --- | --- | --- | --- | --- |
+| 0 | **1** | 0 | 0 | **1** |
+| 1 | **1** | 0 | 0 | **1** |
+
+The two bold columns touch across the left and right edges. Group all four 1s. A and B vary across the group, while C stays 0, so `F = C′`.
+
 For variables:
 
 ```text
