@@ -36,6 +36,7 @@ markdown_extensions:
 
 nav:
   - Course home: README.md
+  - Start here: docs/start-here.md
   - Number Systems: 01_Number_Systems/README.md
   - Boolean Algebra: 02_Boolean_Algebra/README.md
   - Logic Gates: 03_Logic_Gates/README.md

@@ -784,10 +784,6 @@ Data Selector
 
 # 20. 2:1 Multiplexer
 
-![Gate-level MUX implementation with D0 AND NOT S and D1 AND S feeding an OR gate](../images/mux-gates.svg)
-
-Trace the select signal in both directions. When S = 0, the upper AND passes D₀ and the lower AND outputs 0. When S = 1, the lower AND passes D₁ and the upper AND outputs 0.
-
 A 2:1 MUX has:
 
 * 2 data inputs
@@ -828,15 +824,14 @@ Y = S'I0 + SI1
 
 ### Gate Implementation
 
-```text
-S ──→ NOT ── S'
+![2:1 MUX schematic with a NOT triangle and inversion bubble, two D-shaped AND symbols, and an OR symbol feeding Y](../images/mux-gates.svg)
 
-S' ──┐
-I0 ──AND ──┐
-           │
-S ───┐     OR ── Y
-I1 ──AND ──┘
-```
+The filled dot splits the select signal S. The upper branch goes through the NOT gate, where the small hollow circle marks inversion. The lower branch carries S directly.
+
+1. **S = 0.** The upper AND gets S′ = 1 and passes I₀. The lower AND gets S = 0 and produces 0. The OR passes I₀ to Y.
+2. **S = 1.** The upper AND gets S′ = 0 and produces 0. The lower AND gets S = 1 and passes I₁. The OR passes I₁ to Y.
+
+Try I₀ = 1 and I₁ = 0. Predict Y at S = 0 and again at S = 1, then check the table above.
 
 ---
 
