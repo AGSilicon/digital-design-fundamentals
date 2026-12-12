@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="284" viewBox="0 0 590 284" role="img" aria-labelledby="title description">
+  <title id="title">Trace a 2:1 MUX with select 1</title>
+  <desc id="description">I0 is zero; I1 is one. A selected value of one enables the lower AND, so Y is one.</desc>
+  <g font-family="system-ui, sans-serif">
+  <rect x="0" y="0" width="590" height="284" rx="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="38" text-anchor="start" font-size="24" font-weight="700" fill="#193249">MUX trace when S = 1</text>
+  <text x="102" y="79" text-anchor="end" font-size="21" font-weight="700" fill="#193249">I₀ = 0</text>
+  <text x="102" y="169" text-anchor="end" font-size="21" font-weight="700" fill="#193249">S = 1</text>
+  <text x="102" y="231" text-anchor="end" font-size="21" font-weight="700" fill="#087468">I₁ = 1</text>
+  <path d="M120 73 H280 V86 H300" fill="none" stroke="#435c6f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120 162 H157 V108 H193" fill="none" stroke="#435c6f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M193 87 L234 108 L193 129 Z" fill="#ffffff" stroke="#435c6f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="240" cy="108" r="5" fill="#ffffff" stroke="#435c6f" stroke-width="2.5"/>
+  <path d="M245 108 L300 108" fill="none" stroke="#435c6f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="272" y="139" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">S′ = 0</text>
+  <path d="M300 76 H327 A21 21 0 0 1 327 118 H300 Z" fill="#ffffff" stroke="#435c6f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M348 97 H392 V151 H429" fill="none" stroke="#435c6f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="373" y="87" text-anchor="middle" font-size="17" font-weight="700" fill="#435c6f">0</text>
+  <path d="M120 162 H157 V203 H300 M120 225 H300" fill="none" stroke="#087468" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="157" cy="162" r="4" fill="#087468" stroke="#087468" stroke-width="2.5"/>
+  <path d="M300 193 H327 A21 21 0 0 1 327 235 H300 Z" fill="#ffffff" stroke="#087468" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M348 214 H392 V173 H429" fill="none" stroke="#087468" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="374" y="236" text-anchor="middle" font-size="17" font-weight="700" fill="#087468">1</text>
+  <path d="M416 141 Q452 140 473 162 Q452 184 416 183 Q435 162 416 141 Z" fill="#ffffff" stroke="#087468" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M473 162 L516 162" fill="none" stroke="#087468" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="578" y="169" text-anchor="end" font-size="21" font-weight="700" fill="#087468">Y = 1</text>
+  <text x="295" y="267" text-anchor="middle" font-size="18" font-weight="700" fill="#087468">The lower AND passes I₁ to the OR gate.</text>
+  </g>
+</svg>

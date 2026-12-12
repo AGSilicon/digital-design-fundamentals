@@ -4,7 +4,7 @@
 
 The [counter](../05_Sequential_Logic/README.md#64-counter-design) stores a number. A state machine stores which step of a process it is in. Both use combinational logic to compute what the register should store next.
 
-Begin by tracing the [overlapping sequence detector](#49-overlapping-sequence-detector), then connect the arrows in its state diagram to the [state register and next-state logic](#14-basic-fsm-architecture).
+Begin with the two states below. A **state** is the step the controller currently remembers. A loop means stay in that state. A transition arrow points to the state the register will store at the next rising edge if the label's condition is true.
 
 The same idea can control a timed operation. A controller in WAIT can watch the counter’s terminal-count flag `count == 15`. If the flag is 0, WAIT is its next state. If the flag is 1, DONE is its next state. The state register captures that decision on a rising edge.
 
@@ -15,6 +15,10 @@ The same idea can control a timed operation. A controller in WAIT can watch the 
 | WAIT | 0 | WAIT |
 | WAIT | 1 | DONE |
 | DONE | Either | DONE |
+
+Try count 14 and then 15 while starting in WAIT. Once DONE is stored, apply count 0, as happens after wraparound.
+
+<div data-digital-lab="fsm"></div>
 
 <details>
 <summary>Trace two edges: the controller starts in WAIT, and the count before each edge is 14 then 15</summary>
@@ -1566,6 +1570,10 @@ The next `1` completes:
 ---
 
 # 49. Overlapping Sequence Detector
+
+![Five steps through a Mealy detector on 10101, including detections at bits three and five and reuse of the third bit](../images/lesson-sequence-trace.svg)
+
+Read one input per step. At bit 3 the detector outputs 1, then keeps that same 1 as the beginning of a potential new match. At bit 5 it detects the second match. In the state diagram below, an arrow marked `1 / 1` means input 1 and detection output 1.
 
 ![Mealy state diagram for overlapping 101, with a detection output on the S2 to S1 transition](../images/mealy-101.svg)
 

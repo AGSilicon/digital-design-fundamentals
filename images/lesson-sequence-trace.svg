@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="568" height="358" viewBox="0 0 568 358" role="img" aria-labelledby="title description">
+  <title id="title">Trace an overlapping 101 sequence detector</title>
+  <desc id="description">Starting at S0, inputs 10101 reach S1, S2, S1, S2, S1. Outputs are 0,0,1,0,1. The third input is reused.</desc>
+  <g font-family="system-ui, sans-serif">
+  <rect x="0" y="0" width="568" height="358" rx="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="38" text-anchor="start" font-size="24" font-weight="700" fill="#193249">Trace input 10101, one bit at a time</text>
+  <text x="194" y="67" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">step 1</text>
+  <text x="274" y="67" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">step 2</text>
+  <text x="354" y="67" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">step 3</text>
+  <text x="434" y="67" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">step 4</text>
+  <text x="514" y="67" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">step 5</text>
+  <text x="140" y="110" text-anchor="end" font-size="20" font-weight="700" fill="#193249">Input bit</text>
+  <rect x="163" y="79" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="194" y="110" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">1</text>
+  <rect x="243" y="79" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="274" y="110" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">0</text>
+  <rect x="323" y="79" width="62" height="43" rx="8" fill="#e2f3ef" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="354" y="110" text-anchor="middle" font-size="21" font-weight="700" fill="#087468">1</text>
+  <rect x="403" y="79" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="434" y="110" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">0</text>
+  <rect x="483" y="79" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="514" y="110" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">1</text>
+  <text x="140" y="166" text-anchor="end" font-size="20" font-weight="700" fill="#193249">Before</text>
+  <rect x="163" y="135" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="194" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">S₀</text>
+  <rect x="243" y="135" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="274" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">S₁</text>
+  <rect x="323" y="135" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="354" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">S₂</text>
+  <rect x="403" y="135" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="434" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">S₁</text>
+  <rect x="483" y="135" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="514" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">S₂</text>
+  <text x="140" y="222" text-anchor="end" font-size="20" font-weight="700" fill="#193249">Detection</text>
+  <rect x="163" y="191" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="194" y="222" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">0</text>
+  <rect x="243" y="191" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="274" y="222" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">0</text>
+  <rect x="323" y="191" width="62" height="43" rx="8" fill="#e2f3ef" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="354" y="222" text-anchor="middle" font-size="21" font-weight="700" fill="#087468">1</text>
+  <rect x="403" y="191" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="434" y="222" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">0</text>
+  <rect x="483" y="191" width="62" height="43" rx="8" fill="#e2f3ef" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="514" y="222" text-anchor="middle" font-size="21" font-weight="700" fill="#087468">1</text>
+  <text x="140" y="278" text-anchor="end" font-size="20" font-weight="700" fill="#193249">After</text>
+  <rect x="163" y="247" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="194" y="278" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">S₁</text>
+  <rect x="243" y="247" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="274" y="278" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">S₂</text>
+  <rect x="323" y="247" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="354" y="278" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">S₁</text>
+  <rect x="403" y="247" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="434" y="278" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">S₂</text>
+  <rect x="483" y="247" width="62" height="43" rx="8" fill="#f0f5f9" stroke="#b8c9d5" stroke-width="1.5"/>
+  <text x="514" y="278" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">S₁</text>
+  <text x="284" y="335" text-anchor="middle" font-size="19" font-weight="700" fill="#087468">Step 3 ends the first match and starts the next.</text>
+  </g>
+</svg>

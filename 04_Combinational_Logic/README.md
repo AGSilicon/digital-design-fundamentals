@@ -6,6 +6,18 @@
 
 Start with the [2:1 MUX](#20-21-multiplexer) and [half adder](#43-half-adder). Then follow carry from a [full adder](#44-full-adder) to a [ripple-carry adder](#45-ripple-carry-adder).
 
+The select wire S determines which data wire reaches the output. The diagram follows the upper and lower gates when S = 1.
+
+![2:1 multiplexer traced at select one with the active route from input I1 through the lower AND and OR gates](../images/lesson-mux-trace.svg)
+
+Try inputs I₀ = 1 and I₁ = 0. At S = 0, Y is 1. At S = 1, Y is 0. The selected value can be either bit, including 0.
+
+<div data-digital-lab="mux"></div>
+
+**From one wire to four.** A **bus** is a group of signals. A four-bit bus has four wires, one per bit. A diagram may draw the whole group as a single line. To select between two four-bit values, put one MUX on each bit and connect all four select pins to the same S. Bit 0 selects between the two bit-0 wires, bit 1 between the two bit-1 wires, and so on.
+
+![Four one-bit multiplexers share S. With S = 1, all four select bits from 0100 rather than 0011](../images/lesson-four-bit-mux.svg)
+
 For count `0011`, the incrementer computes `0100`. Wire the old count to MUX input 0 and the incremented count to input 1. With enable = 1, the MUX selects `0100`.
 
 <details>
@@ -1411,6 +1423,10 @@ A magnitude comparator is therefore a combinational circuit.
 
 # 40. 1-Bit Comparator
 
+![XNOR comparator showing equality output for inputs 1 and 1 versus 1 and 0](../images/lesson-equality.svg)
+
+This one-bit comparator raises its equality output only when the bits match. Predict its output for 0 and 0 before applying the same rule to each bit of a longer number.
+
 For inputs:
 
 ```text
@@ -1521,6 +1537,8 @@ EQ =
 ---
 
 # 43. Half Adder
+
+Start by adding `1 + 1` by hand. The result `10₂` fits across two wires. XOR gives the right-hand bit, Sum = 0. AND gives the left-hand bit, Carry = 1.
 
 ![A and B each branch to an XOR gate for Sum and an AND gate for Carry](../images/half-adder.svg)
 

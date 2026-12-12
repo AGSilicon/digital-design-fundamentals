@@ -21,3 +21,8 @@ Open <http://127.0.0.1:8000/> after starting the server. Restart the server afte
 ## Regenerate diagrams
 
 Most diagrams can be edited in `scripts/diagrams.py`. Install Graphviz (`dot`) and `schemdraw==0.21`, then run `python scripts/diagrams.py`. Commit the updated SVGs from `images/` along with the diagram source. The website build uses the committed SVGs.
+
+
+## Maintain visuals and browser exercises
+
+Use the [course visual plan](visual-plan.md) to find each figure’s placement, prompt, and source. Generate the guided-lesson SVGs with `python scripts/lesson_visuals.py` and commit them with their source. Browser exercises use `assets/learning-labs.js` and are placed with a `data-digital-lab` element directly after the explanation they practice. Give each exercise an equivalent paper prompt so the Markdown is useful on GitHub too.

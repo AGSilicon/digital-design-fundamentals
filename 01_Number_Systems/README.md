@@ -13,6 +13,14 @@ Start with [binary place value](#3-binary-number-system-base-2) and [binary addi
 
 Only positions 2 and 0 are set, so the count is 4 + 1 = 5.
 
+A **counter** is a circuit that remembers a number. Four bits can hold the unsigned values 0 through 15. In the addition below, work from the right. A column with two 1s writes a 0 and carries a 1 into the next column.
+
+![Worked binary addition 0111 plus 0001, showing each carry through to the result 1000](../images/lesson-binary-carry.svg)
+
+**Trace it.** Turn on the 4 and 1 columns. Predict the value, then turn on the 8 column as well and check what changes.
+
+<div data-digital-lab="binary"></div>
+
 <details>
 <summary>Predict the next four bits after 1111</summary>
 
@@ -226,6 +234,12 @@ Applications
 
 # 6. Number System Conversion
 
+### Group bits for hexadecimal
+
+![The binary value 1010 0111 grouped from the right into hexadecimal digits A and 7](../images/lesson-hex-groups.svg)
+
+Replace each group of four bits with one hex digit. `1010₂` is ten, written `A` in hex, and `0111₂` is seven. Try `1111 0010₂`. The groups give `F2₁₆`.
+
 ![Flowchart showing repeated division by two and reading the remainders in reverse order](../images/binary-conversion.svg)
 
 For decimal 25, the remainders are 1, 0, 0, 1, 1 in collection order. Read them from last to first to get 11001₂.
@@ -331,6 +345,8 @@ Replace every hex digit by four bits.
 ---
 
 # 7. Binary Arithmetic
+
+The [First pass carry diagram](#first-pass) shows each carry in `0111 + 0001`. Compare the result with the rules below.
 
 ## Binary Addition
 

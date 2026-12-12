@@ -6,6 +6,14 @@ A [combinational MUX](../04_Combinational_Logic/README.md#20-21-multiplexer) com
 
 Start with the [D flip-flop](#28-d-flip-flop). Compare its waveform to the [D latch](#18-d-latch), then trace the [counter feedback loop](#64-counter-design).
 
+**D** is the value waiting at the input. **Q** is the stored output. **CLK** is the clock. A positive-edge D flip-flop takes a snapshot of D when CLK goes from 0 to 1. Between rising edges, Q holds.
+
+![Clock, D, and Q traces showing D changing between rising clock edges while Q holds](../images/lesson-sample-and-hold.svg)
+
+Trace one edge before moving to the four-bit circuit. With Q = 0, set D to 1 between edges. Q stays 0. At the rising edge, Q becomes 1. Now set D back to 0 between edges and predict whether Q changes.
+
+<div data-digital-lab="flipflop"></div>
+
 For count 15 with enable = 1 and reset = 0, the incrementer presents 0 at the register input. The stored count stays 15 until the next rising clock edge. It becomes 0 after that edge.
 
 <details>

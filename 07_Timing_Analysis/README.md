@@ -6,6 +6,14 @@ The [counter’s feedback circuit](../05_Sequential_Logic/README.md#64-counter-d
 
 Start with [setup](#14-setup-time), [hold](#15-hold-time), and the [launch-to-capture path](#21-launch-and-capture-flip-flops). Assume a 10 ns period, 1 ns clock-to-Q delay, 6 ns of combinational delay and a 1 ns setup requirement, with no skew or uncertainty. The data arrives 7 ns after launch and is required at 9 ns, giving 2 ns setup slack.
 
+![Worked launch at 0 ns, clock-to-Q at 1 ns, data arrival at 7 ns, setup deadline at 9 ns and capture at 10 ns, compared with a 7 ns failing period](../images/lesson-timing-budget.svg)
+
+The **setup deadline** is the capture time minus setup time. **Slack** is deadline minus arrival. Positive slack is time left over. Zero slack meets the requirement exactly in this model. Negative slack means the path is late.
+
+<div data-digital-lab="timing"></div>
+
+A **hold** check asks whether the *new* value arrives too soon after the same edge. It uses the earliest delay, while setup uses the latest delay for the intended capture edge. Use the [hold waveform](#15-hold-time) to point out the interval after capture.
+
 <details>
 <summary>Predict setup slack if the same circuit uses a 7 ns period</summary>
 
@@ -580,6 +588,10 @@ may occur.
 
 # 15. Hold Time
 
+![Hold waveform with capture at zero, hold deadline at one nanosecond, and separate data transitions at 0.5 and 1.5 nanoseconds](../images/lesson-hold-budget.svg)
+
+In this example the destination requires its input to stay stable until 1 ns after capture. A new transition at 0.5 ns violates hold. A transition at 1.5 ns is outside the required window and meets hold. Follow each data line from the same capture edge.
+
 Hold time is the minimum time after the active clock edge during which data must remain stable.
 
 ```text
@@ -739,21 +751,13 @@ The simplified setup condition is:
 Tclk ≥ tCQ(max) + tCOMB(max) + tSETUP
 ```
 
-Including skew:
+Define `tSKEW = capture clock arrival − launch clock arrival` for corresponding clock edges. For a next-edge setup check, the capture edge occurs at `Tclk + tSKEW` relative to launch. Setting aside clock uncertainty, this gives:
 
 ```text
-Tclk ≥ tCQ(max) + tCOMB(max) + tSETUP + tSKEW
+Tclk ≥ tCQ(max) + tCOMB(max) + tSETUP − tSKEW
 ```
 
-The exact sign convention for skew depends on how skew is defined.
-
-A common formulation is:
-
-```text
-Tclk ≥ tCQ(max) + tPD(max) + tSU + tclock_uncertainty - tskew_help
-```
-
-The safest approach is to derive the launch and capture edge times explicitly.
+Positive skew gives the data more time. If the analysis uses setup uncertainty, subtract that margin from the available time.
 
 ---
 
@@ -767,13 +771,13 @@ A common simplified condition is:
 tCQ(min) + tCOMB(min) ≥ tH
 ```
 
-With clock skew:
+With the same skew convention, the same-cycle capture edge is at `tSKEW` relative to launch. The hold window ends at `tSKEW + tH`.
 
 ```text
 tCQ(min) + tCD(min) ≥ tH + tSKEW
 ```
 
-Again, the exact sign depends on the skew convention.
+Positive skew pushes the hold deadline later, so it can make hold harder to meet.
 
 Hold analysis uses **minimum delays**, while setup analysis uses **maximum delays**.
 

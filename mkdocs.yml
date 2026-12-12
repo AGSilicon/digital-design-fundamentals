@@ -6,6 +6,8 @@ repo_name: AGSilicon/digital-design-fundamentals
 edit_uri: edit/main/
 docs_dir: .course-src
 site_dir: site
+not_in_nav: |
+  /docs/visual-plan.md
 strict: true
 
 theme:
@@ -20,6 +22,11 @@ theme:
     - search.highlight
     - content.action.edit
     - content.code.copy
+
+extra_css:
+  - assets/learning-labs.css
+extra_javascript:
+  - assets/learning-labs.js
 
 plugins:
   - search

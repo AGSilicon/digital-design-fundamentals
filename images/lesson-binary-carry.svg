@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="343" viewBox="0 0 540 343" role="img" aria-labelledby="title description">
+  <title id="title">Binary addition with a carry</title>
+  <desc id="description">For 0111 plus 0001, carries travel left across three ones. The result is 1000.</desc>
+  <g font-family="system-ui, sans-serif">
+  <rect x="0" y="0" width="540" height="343" rx="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="38" text-anchor="start" font-size="24" font-weight="700" fill="#193249">Binary addition: 0111 + 0001</text>
+  <text x="213" y="73" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">bit 3</text>
+  <text x="296" y="73" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">bit 2</text>
+  <text x="379" y="73" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">bit 1</text>
+  <text x="462" y="73" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">bit 0</text>
+  <text x="131" y="113" text-anchor="end" font-size="21" font-weight="700" fill="#193249">Carry in</text>
+  <rect x="185" y="83" width="56" height="40" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="213" y="113" text-anchor="middle" font-size="24" font-weight="700" fill="#087468">1</text>
+  <rect x="268" y="83" width="56" height="40" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="296" y="113" text-anchor="middle" font-size="24" font-weight="700" fill="#087468">1</text>
+  <rect x="351" y="83" width="56" height="40" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="379" y="113" text-anchor="middle" font-size="24" font-weight="700" fill="#087468">1</text>
+  <rect x="434" y="83" width="56" height="40" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="462" y="113" text-anchor="middle" font-size="24" font-weight="700" fill="#087468">0</text>
+  <text x="131" y="167" text-anchor="end" font-size="21" font-weight="700" fill="#193249">A</text>
+  <rect x="185" y="137" width="56" height="40" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="213" y="167" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">0</text>
+  <rect x="268" y="137" width="56" height="40" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="296" y="167" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">1</text>
+  <rect x="351" y="137" width="56" height="40" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="379" y="167" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">1</text>
+  <rect x="434" y="137" width="56" height="40" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="462" y="167" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">1</text>
+  <text x="131" y="211" text-anchor="end" font-size="21" font-weight="700" fill="#193249">+ B</text>
+  <rect x="185" y="181" width="56" height="40" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="213" y="211" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">0</text>
+  <rect x="268" y="181" width="56" height="40" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="296" y="211" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">0</text>
+  <rect x="351" y="181" width="56" height="40" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="379" y="211" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">0</text>
+  <rect x="434" y="181" width="56" height="40" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="462" y="211" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">1</text>
+  <text x="131" y="275" text-anchor="end" font-size="21" font-weight="700" fill="#193249">Sum</text>
+  <rect x="185" y="245" width="56" height="40" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="213" y="275" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">1</text>
+  <rect x="268" y="245" width="56" height="40" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="296" y="275" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">0</text>
+  <rect x="351" y="245" width="56" height="40" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="379" y="275" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">0</text>
+  <rect x="434" y="245" width="56" height="40" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="462" y="275" text-anchor="middle" font-size="24" font-weight="700" fill="#193249">0</text>
+  <path d="M151 232 L503 232" fill="none" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M460 304 L213 304" fill="none" stroke="#087468" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M221 299 L213 304 L221 309" fill="none" stroke="#087468" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="336" y="331" text-anchor="middle" font-size="17" font-weight="700" fill="#087468">Work from right to left</text>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="371" viewBox="0 0 540 371" role="img" aria-labelledby="title description">
+  <title id="title">Read three gate symbols</title>
+  <desc id="description">With A=1 and B=0, AND outputs 0 and OR outputs 1. NOT takes only A, so its output is 0.</desc>
+  <g font-family="system-ui, sans-serif">
+  <rect x="0" y="0" width="540" height="371" rx="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="38" text-anchor="start" font-size="24" font-weight="700" fill="#193249">Same inputs, different gate rules</text>
+  <rect x="21" y="57" width="498" height="81" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="84" y="105" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">AND</text>
+  <text x="174" y="92" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">1</text>
+  <path d="M190 87 L222 87" fill="none" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="174" y="114" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">0</text>
+  <path d="M190 109 L222 109" fill="none" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 77 H249 A21 21 0 0 1 249 119 H222 Z" fill="#ffffff" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M270 98 L334 98" fill="none" stroke="#087468" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="363" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="#087468">Y = 0</text>
+  <text x="274" y="149" text-anchor="middle" font-size="17" font-weight="400" fill="#435c6f">Both inputs must be 1</text>
+  <rect x="21" y="154" width="498" height="81" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="84" y="202" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">OR</text>
+  <text x="174" y="189" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">1</text>
+  <path d="M190 184 L230 184" fill="none" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="174" y="211" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">0</text>
+  <path d="M190 206 L230 206" fill="none" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M216 174 Q252 173 273 195 Q252 217 216 216 Q235 195 216 174 Z" fill="#ffffff" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M273 195 L334 195" fill="none" stroke="#087468" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="363" y="201" text-anchor="middle" font-size="18" font-weight="700" fill="#087468">Y = 1</text>
+  <text x="274" y="246" text-anchor="middle" font-size="17" font-weight="400" fill="#435c6f">At least one input must be 1</text>
+  <rect x="21" y="251" width="498" height="81" rx="8" fill="#f0f5f9" stroke="none" stroke-width="1.5"/>
+  <text x="84" y="299" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">NOT</text>
+  <text x="174" y="298" text-anchor="middle" font-size="21" font-weight="700" fill="#193249">1</text>
+  <path d="M190 292 L222 292" fill="none" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 271 L263 292 L222 313 Z" fill="#ffffff" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="269" cy="292" r="5" fill="#ffffff" stroke="#193249" stroke-width="2.5"/>
+  <path d="M274 292 L334 292" fill="none" stroke="#087468" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="363" y="298" text-anchor="middle" font-size="18" font-weight="700" fill="#087468">Y = 0</text>
+  <text x="274" y="343" text-anchor="middle" font-size="17" font-weight="400" fill="#435c6f">Flip the single input</text>
+  </g>
+</svg>

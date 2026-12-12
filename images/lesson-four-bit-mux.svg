@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="516" viewBox="0 0 540 516" role="img" aria-labelledby="title description">
+  <title id="title">Four one-bit MUX slices share select</title>
+  <desc id="description">Input 0 is 0011 and input 1 is 0100. S=1 selects input 1 on each of four slices, so Y=0100.</desc>
+  <g font-family="system-ui, sans-serif">
+  <rect x="0" y="0" width="540" height="516" rx="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="38" text-anchor="start" font-size="24" font-weight="700" fill="#193249">One select line controls all four bits</text>
+  <text x="26" y="68" text-anchor="start" font-size="19" font-weight="700" fill="#193249">I₀ = 0011   I₁ = 0100</text>
+  <text x="490" y="75" text-anchor="middle" font-size="20" font-weight="700" fill="#087468">S = 1</text>
+  <path d="M490 88 L490 446" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="133" text-anchor="start" font-size="19" font-weight="700" fill="#193249">Bit 3</text>
+  <text x="170" y="119" text-anchor="end" font-size="18" font-weight="400" fill="#435c6f">I₀ = 0</text>
+  <text x="170" y="147" text-anchor="end" font-size="18" font-weight="700" fill="#087468">I₁ = 0</text>
+  <path d="M188 113 L254 113" fill="none" stroke="#435c6f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 141 L254 141" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254 95 L330 106 V148 L254 159 Z" fill="#f0f5f9" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="292" y="133" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">MUX</text>
+  <path d="M330 127 L377 127" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="434" y="134" text-anchor="end" font-size="22" font-weight="700" fill="#087468">Y = 0</text>
+  <path d="M290 154 V167 H490" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="490" cy="167" r="4" fill="#087468" stroke="#087468" stroke-width="2.5"/>
+  <text x="32" y="226" text-anchor="start" font-size="19" font-weight="700" fill="#193249">Bit 2</text>
+  <text x="170" y="212" text-anchor="end" font-size="18" font-weight="400" fill="#435c6f">I₀ = 0</text>
+  <text x="170" y="240" text-anchor="end" font-size="18" font-weight="700" fill="#087468">I₁ = 1</text>
+  <path d="M188 206 L254 206" fill="none" stroke="#435c6f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 234 L254 234" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254 188 L330 199 V241 L254 252 Z" fill="#f0f5f9" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="292" y="226" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">MUX</text>
+  <path d="M330 220 L377 220" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="434" y="227" text-anchor="end" font-size="22" font-weight="700" fill="#087468">Y = 1</text>
+  <path d="M290 247 V260 H490" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="490" cy="260" r="4" fill="#087468" stroke="#087468" stroke-width="2.5"/>
+  <text x="32" y="319" text-anchor="start" font-size="19" font-weight="700" fill="#193249">Bit 1</text>
+  <text x="170" y="305" text-anchor="end" font-size="18" font-weight="400" fill="#435c6f">I₀ = 1</text>
+  <text x="170" y="333" text-anchor="end" font-size="18" font-weight="700" fill="#087468">I₁ = 0</text>
+  <path d="M188 299 L254 299" fill="none" stroke="#435c6f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 327 L254 327" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254 281 L330 292 V334 L254 345 Z" fill="#f0f5f9" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="292" y="319" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">MUX</text>
+  <path d="M330 313 L377 313" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="434" y="320" text-anchor="end" font-size="22" font-weight="700" fill="#087468">Y = 0</text>
+  <path d="M290 340 V353 H490" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="490" cy="353" r="4" fill="#087468" stroke="#087468" stroke-width="2.5"/>
+  <text x="32" y="412" text-anchor="start" font-size="19" font-weight="700" fill="#193249">Bit 0</text>
+  <text x="170" y="398" text-anchor="end" font-size="18" font-weight="400" fill="#435c6f">I₀ = 1</text>
+  <text x="170" y="426" text-anchor="end" font-size="18" font-weight="700" fill="#087468">I₁ = 0</text>
+  <path d="M188 392 L254 392" fill="none" stroke="#435c6f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 420 L254 420" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254 374 L330 385 V427 L254 438 Z" fill="#f0f5f9" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="292" y="412" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">MUX</text>
+  <path d="M330 406 L377 406" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="434" y="413" text-anchor="end" font-size="22" font-weight="700" fill="#087468">Y = 0</text>
+  <path d="M290 433 V446 H490" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="490" cy="446" r="4" fill="#087468" stroke="#087468" stroke-width="2.5"/>
+  <rect x="23" y="469" width="494" height="34" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="270" y="492" text-anchor="middle" font-size="20" font-weight="700" fill="#087468">Collect Y from bit 3 to bit 0: 0100</text>
+  </g>
+</svg>

@@ -12,6 +12,10 @@ Imagine a lamp that should turn on only when two switches are on. Let **A** and 
 2. Follow both wires into the D-shaped **AND** symbol. The gate outputs a 1 only when both inputs are 1.
 3. Follow the wire on the right to **Y**. For A = 1 and B = 0, the lamp stays off, so Y = 0.
 
+Try A = 0 and B = 0, then change A to 1 and finally B to 1. Predict the lamp after each change. You can do the same three steps on paper.
+
+<div data-digital-lab="lamp"></div>
+
 A **truth table** lists the output for every input combination. The expression `Y = A · B` is another way to write the same rule. Here the dot means AND.
 
 | A | B | Y |
@@ -34,7 +38,7 @@ Y starts at **0**. When A turns on, both inputs are 1 and Y becomes **1**. When 
 
 ## Your first pass through the course
 
-Follow the route below. Each chapter opens with a **First pass** section that tells you why the topic matters, gives you a worked example and a prediction you can check. Use **Jump to a section** for the full reference and advanced topics.
+Follow the route below. Each chapter opens with a **First pass** section that tells you why the topic matters, then lets you trace a worked example and test your own inputs in the browser. Use **Jump to a section** for the full reference and advanced topics.
 
 The course follows a 4-bit counter. You’ll learn how to read its bits, detect its last count, compute its next value, store that value at a clock edge, and test the result.
 

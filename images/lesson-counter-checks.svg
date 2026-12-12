@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="329" viewBox="0 0 588 329" role="img" aria-labelledby="title description">
+  <title id="title">Counter reset, increment and hold</title>
+  <desc id="description">Reset clears the count at edge 1. Enable increments to 1 at edge 2. A low enable holds 1 at edge 3. Enable increments to 2 at edge 4.</desc>
+  <g font-family="system-ui, sans-serif">
+  <rect x="0" y="0" width="588" height="329" rx="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="38" text-anchor="start" font-size="24" font-weight="700" fill="#193249">Check four rising edges in the counter</text>
+  <path d="M139 76 L139 246" fill="none" stroke="#b8c9d5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <text x="139" y="66" text-anchor="middle" font-size="17" font-weight="400" fill="#435c6f">edge 1</text>
+  <path d="M258 76 L258 246" fill="none" stroke="#b8c9d5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <text x="258" y="66" text-anchor="middle" font-size="17" font-weight="400" fill="#435c6f">edge 2</text>
+  <path d="M377 76 L377 246" fill="none" stroke="#b8c9d5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <text x="377" y="66" text-anchor="middle" font-size="17" font-weight="400" fill="#435c6f">edge 3</text>
+  <path d="M496 76 L496 246" fill="none" stroke="#b8c9d5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <text x="496" y="66" text-anchor="middle" font-size="17" font-weight="400" fill="#435c6f">edge 4</text>
+  <text x="85" y="120" text-anchor="end" font-size="19" font-weight="700" fill="#193249">Clock</text>
+  <path d="M101 113 H139 V90 H179 V113 H258 V90 H298 V113 H377 V90 H417 V113 H496 V90 H536 V113 H569 V113" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="85" y="170" text-anchor="end" font-size="19" font-weight="700" fill="#193249">Reset</text>
+  <path d="M101 140 H198 V163 H569 V163" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="85" y="218" text-anchor="end" font-size="19" font-weight="700" fill="#193249">Enable</text>
+  <path d="M101 188 H340 V211 H457 V188 H569 V188" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="85" y="249" text-anchor="end" font-size="19" font-weight="700" fill="#193249">Count</text>
+  <rect x="145" y="228" width="59" height="36" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="174" y="253" text-anchor="middle" font-size="21" font-weight="700" fill="#087468">0</text>
+  <text x="168" y="289" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">Reset</text>
+  <rect x="264" y="228" width="59" height="36" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="293" y="253" text-anchor="middle" font-size="21" font-weight="700" fill="#087468">1</text>
+  <text x="287" y="289" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">Increment</text>
+  <rect x="383" y="228" width="59" height="36" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="412" y="253" text-anchor="middle" font-size="21" font-weight="700" fill="#087468">1</text>
+  <text x="406" y="289" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">Hold</text>
+  <rect x="502" y="228" width="59" height="36" rx="8" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="531" y="253" text-anchor="middle" font-size="21" font-weight="700" fill="#087468">2</text>
+  <text x="525" y="289" text-anchor="middle" font-size="16" font-weight="400" fill="#435c6f">Increment</text>
+  <text x="294" y="316" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">Observe count just after each edge.</text>
+  </g>
+</svg>

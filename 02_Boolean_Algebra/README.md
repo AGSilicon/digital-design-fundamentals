@@ -8,10 +8,18 @@ Start with [operators](#4-boolean-operators) and [turning a truth table into an 
 
 ![A and B enter an AND gate, whose output enters an OR gate with C](../images/and-or.svg)
 
+Here `AB` is AND, `+` is OR, and `A′` is NOT A. In this notation `1 + 1 = 1` because either input being 1 makes OR output 1. In binary arithmetic, adding one and one gives `10₂`.
+
+Build a row by first writing A, B and C, then finding X, then using that value to find Y. To build the full truth table, repeat for the eight combinations from `000` to `111`.
+
 | A | B | C | X = AB | Y = X + C |
 | --- | --- | --- | --- | --- |
 | 1 | 0 | 1 | 0 | 1 |
 | 1 | 1 | 0 | 1 | 1 |
+
+Try C = 0 and 1 with A = 1 and B = 0. Decide whether the AND gate changes. Check both intermediate values below.
+
+<div data-digital-lab="boolean"></div>
 
 <details>
 <summary>Trace the circuit for A = 0, B = 1, C = 0</summary>
@@ -1230,6 +1238,8 @@ General relationship:
 
 # 37. Boolean Expression from Truth Table
 
+If you need to practice filling one row before writing the expression, use the [AND-to-OR trace](#first-pass).
+
 A Boolean expression can be obtained directly from a truth table.
 
 Steps:
@@ -1564,6 +1574,10 @@ Y = B
 ---
 
 # 46. 3-Variable K-Map
+
+![Three-variable K-map showing two adjacent edge columns grouped by wraparound and simplified to C prime](../images/lesson-kmap-group.svg)
+
+Look at the labels before grouping. Between columns `10` and `00` only B changes. Since A also varies across the rows, C is the only variable fixed in the group.
 
 ### Worked example with wraparound
 
