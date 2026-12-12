@@ -2,7 +2,7 @@
 
 Learn how bits become decisions, circuits, and eventually working hardware.
 
-**New to digital design? [Start your first lesson](docs/start-here.md).** You’ll read a gate symbol, predict its output, and see where to go next. You only need basic arithmetic.
+**New to digital design? [Start your first lesson](docs/start-here.md).** Try a two-switch lamp, then follow the eight browser exercises from binary numbers to a working counter. You only need basic arithmetic.
 
 ## Learning Roadmap
 

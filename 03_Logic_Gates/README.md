@@ -6,6 +6,12 @@
 
 Start with [AND, OR and NOT](#16-summary-of-basic-gates), then [follow an AND output into an OR gate](#23-logic-circuit-from-boolean-expression). Read each input wire before trying to predict the final output.
 
+![Standard NOT, AND, and OR symbols with worked input and output values](../images/lesson-gate-read.svg)
+
+Compare AND and OR at A = 1 and B = 0. AND gives 0 because the second condition is missing. OR gives 1 because one condition is enough. XOR gives 1 when the two inputs differ. Try again with both inputs at 1, where OR and XOR differ.
+
+<div data-digital-lab="gates"></div>
+
 The counter lesson uses the same idea to detect its maximum. A four-input AND gate can read the four count bits and output 1 exactly at `1111`.
 
 ![Four counter bits enter a four-input AND symbol. Its output flags count 15.](../images/terminal-count.svg)

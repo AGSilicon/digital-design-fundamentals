@@ -13,6 +13,14 @@ The incrementer produces 0 in four bits. Enable selects that value, and the regi
 
 </details>
 
+### Simulate in your browser
+
+Start at 14. Use enable = 1 for two rising edges. Then try enable = 0 while count is 0, and try reset = 1 with enable = 1. After checking each result, predict another edge with your own inputs.
+
+<div data-digital-lab="counter"></div>
+
+The browser exercise models the same reset, enable and wraparound rules as the Verilog below. On paper you can use the same rules and compare with the trace after the commands.
+
 ## Build a 4-bit counter
 
 The counter samples `reset` and `enable` on each rising clock edge. Reset has priority. When enabled, the counter advances modulo 16, wrapping from 15 to 0.
@@ -25,82 +33,49 @@ The counter samples `reset` and `enable` on each rising clock edge. Reset has pr
 
 ### Design
 
-Save as `counter.v`.
+Open or save [counter.v](counter.v). The module is the design under test. Its inputs arrive from the outside, and its output `count` remembers the current value.
 
 ```verilog
-module counter(
-    input wire clk,
-    input wire reset,
-    input wire enable,
-    output reg [3:0] count
-);
-    always @(posedge clk) begin
-        if (reset)
-            count <= 4'd0;
-        else if (enable)
-            count <= count + 4'd1;
-    end
-endmodule
+always @(posedge clk) begin
+    if (reset)
+        count <= 4'd0;
+    else if (enable)
+        count <= count + 4'd1;
+end
 ```
 
-The 4-bit width naturally discards the carry when adding 1 to 15. Predict the next value before stepping through each rising edge.
+- `posedge clk` means a rising edge.
+- `4'd0` means decimal zero written in four bits.
+- `<=` schedules a register update. Values read on the right-hand side come from before the update.
+- With reset and enable both low, the register holds its previous count. The four-bit width naturally discards the carry when adding 1 to 15.
 
 ### Self-checking testbench
 
-Save as `counter_tb.v`. Change the inputs at the falling edge and check the outputs one time unit after the rising edge. This leaves the nonblocking assignment time to update the count.
-
-```verilog
-`timescale 1ns/1ps
-module counter_tb;
-    reg clk = 0;
-    reg reset = 0;
-    reg enable = 0;
-    wire [3:0] count;
-    integer step;
-
-    counter dut(.clk(clk), .reset(reset), .enable(enable), .count(count));
-    always #5 clk = ~clk;
-
-    task check_edge;
-        input reset_value;
-        input enable_value;
-        input [3:0] expected;
-        begin
-            @(negedge clk);
-            reset = reset_value;
-            enable = enable_value;
-            @(posedge clk);
-            #1;
-            if (count !== expected)
-                $fatal(1, "Expected %0d, got %0d at %0t", expected, count, $time);
-        end
-    endtask
-
-    initial begin
-        $dumpfile("counter.vcd");
-        $dumpvars(0, counter_tb);
-
-        check_edge(1, 1, 4'd0);
-        check_edge(0, 1, 4'd1);
-        check_edge(0, 0, 4'd1);
-        for (step = 2; step <= 15; step = step + 1)
-            check_edge(0, 1, step[3:0]);
-        check_edge(0, 1, 4'd0);
-        check_edge(0, 1, 4'd1);
-        check_edge(1, 1, 4'd0);
-        $display("PASS: reset, enable, hold and wraparound");
-        $finish;
-    end
-endmodule
-```
+Open or save [counter_tb.v](counter_tb.v) in the same folder. The testbench changes the inputs at a falling edge and checks the result one time unit after the next rising edge. That gives the scheduled register update time to take effect. It stops if the count differs from its prediction.
 
 ### Run and inspect the waveform
 
-```sh
-iverilog -g2012 -s counter_tb -o counter.vvp counter.v counter_tb.v
-vvp counter.vvp
-gtkwave counter.vcd
-```
+With Icarus Verilog installed, run these commands from the folder containing both files.
+
+1. Compile the design and testbench.
+
+    ```sh
+    iverilog -g2012 -s counter_tb -o counter.vvp counter.v counter_tb.v
+    ```
+
+2. Run the simulation.
+
+    ```sh
+    vvp counter.vvp
+    ```
+
+    Look for `PASS: reset, enable, hold and wraparound`. The run also writes `counter.vcd`, a file of signal changes over time.
+
+3. If GTKWave is available, open the recorded signals.
+
+    ```sh
+    gtkwave counter.vcd
+    ```
 
 ### Compare the expected trace
 
@@ -115,6 +90,10 @@ Read count immediately after each rising edge. These are the final five checked 
 | 3 | 0 | 1 | 15 | 0 |
 | 4 | 0 | 1 | 0 | 1 |
 | 5 | 1 | 1 | 1 | 0 |
+
+The hold at count 1 is checked earlier in the testbench. This earlier excerpt shows the four edges from initial reset through the hold.
+
+![The first four checked edges show reset to 0, increment to 1, hold at 1, and increment to 2](../images/lesson-counter-checks.svg)
 
 In GTKWave, add `clk`, `reset`, `enable` and `count` to the trace. Look for the hold at 1, the rollover from 15 to 0, and the final reset while enable remains high.
 

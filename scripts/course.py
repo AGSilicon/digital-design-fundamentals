@@ -64,9 +64,12 @@ def stage():
         target = SOURCE / chapter.relative_to(ROOT)
         target.parent.mkdir(exist_ok=True)
         target.write_text(normalize_headings(chapter.read_text(encoding="utf-8")), encoding="utf-8")
+        for design_file in chapter.parent.glob("*.v"):
+            shutil.copy2(design_file, target.parent / design_file.name)
     (SOURCE / "docs").mkdir(exist_ok=True)
-    for page in ("README.md", "start-here.md"):
+    for page in ("README.md", "start-here.md", "visual-plan.md"):
         shutil.copy2(ROOT / "docs" / page, SOURCE / "docs" / page)
+    shutil.copytree(ROOT / "assets", SOURCE / "assets", dirs_exist_ok=True)
     shutil.copytree(ROOT / "images", SOURCE / "images", dirs_exist_ok=True)
 
 

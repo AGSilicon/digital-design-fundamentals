@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="555" height="323" viewBox="0 0 555 323" role="img" aria-labelledby="title description">
+  <title id="title">Compare two hold checks</title>
+  <desc id="description">The flip-flop captures at 0 ns and needs D to stay stable through 1 ns. An input change at 0.5 ns fails; an input change at 1.5 ns passes.</desc>
+  <g font-family="system-ui, sans-serif">
+  <rect x="0" y="0" width="555" height="323" rx="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="38" text-anchor="start" font-size="24" font-weight="700" fill="#193249">Hold: how long must D stay stable?</text>
+  <rect x="167" y="78" width="144" height="171" rx="0" fill="#e2f3ef" stroke="none" stroke-width="1.5"/>
+  <text x="239" y="69" text-anchor="middle" font-size="17" font-weight="700" fill="#087468">Hold window</text>
+  <path d="M167 78 L167 251" fill="none" stroke="#193249" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M311 78 L311 251" fill="none" stroke="#087468" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <text x="85" y="130" text-anchor="end" font-size="19" font-weight="700" fill="#193249">Clock</text>
+  <path d="M99 123 H167 V100 H522 V100" fill="none" stroke="#193249" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="85" y="188" text-anchor="end" font-size="19" font-weight="700" fill="#193249">D (fail)</text>
+  <path d="M99 181 H239 V158 H522 V158" fill="none" stroke="#a23f25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="85" y="246" text-anchor="end" font-size="19" font-weight="700" fill="#193249">D (pass)</text>
+  <path d="M99 239 H383 V216 H522 V216" fill="none" stroke="#087468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="239" cy="169" r="4" fill="#ffffff" stroke="#a23f25" stroke-width="2.5"/>
+  <circle cx="383" cy="227" r="4" fill="#ffffff" stroke="#087468" stroke-width="2.5"/>
+  <text x="257" y="200" text-anchor="end" font-size="17" font-weight="700" fill="#a23f25">0.5 ns</text>
+  <text x="388" y="258" text-anchor="middle" font-size="17" font-weight="700" fill="#087468">1.5 ns</text>
+  <text x="167" y="282" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">Capture 0 ns</text>
+  <text x="311" y="282" text-anchor="middle" font-size="17" font-weight="700" fill="#193249">Deadline 1 ns</text>
+  <text x="273" y="310" text-anchor="middle" font-size="18" font-weight="700" fill="#193249">A transition before the deadline violates hold.</text>
+  </g>
+</svg>

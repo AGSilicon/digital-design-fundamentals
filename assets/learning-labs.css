@@ -1,0 +1,60 @@
+.md-typeset .learning-lab {
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: .5rem;
+  margin: 1.4em 0;
+  padding: .85rem;
+}
+
+.md-typeset .learning-lab h3 {
+  font-weight: 700;
+  margin-top: 0;
+}
+
+.learning-lab__controls, .learning-lab__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: .65rem 0;
+}
+
+.learning-lab__controls > div {
+  display: grid;
+  gap: .15rem;
+}
+
+.learning-lab__controls select {
+  appearance: auto;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: .25rem;
+  color: var(--md-default-fg-color);
+  min-height: 2.2rem;
+  padding: .2rem .4rem;
+}
+
+.learning-lab__actions .md-button {
+  cursor: pointer;
+}
+
+.learning-lab__trace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.md-typeset .learning-lab__trace dd,
+.md-typeset .learning-lab__trace dt {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  margin: 0;
+  padding: .2rem;
+}
+
+.learning-lab__history {
+  overflow-x: auto;
+}
+
+.md-typeset .learning-lab__history caption {
+  caption-side: top;
+  font-weight: 700;
+  text-align: left;
+}
