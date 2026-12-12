@@ -102,6 +102,139 @@ def half_adder():
         elements.Line().at(carry.end).right().length(0.45).label("Carry", loc="right")
 
 
+def wire(start, *points):
+    elements.Line().at(start).to(points[0])
+    for point in points[1:]:
+        elements.Line().to(point)
+
+
+def input_wire(pin, name, x):
+    wire((x, pin.y), pin)
+    elements.Label().at((x - 0.33, pin.y)).label(name, ofst=(0, 0))
+
+
+def output_wire(pin, name):
+    elements.Line().at(pin).right().length(0.55).label(name, loc="right")
+
+
+def and_or():
+    with schemdraw.Drawing(show=False, file=IMAGES / "and-or.svg"):
+        product = logic.And().right().at((0, 0.25))
+        total = logic.Or().right().at((3, 0))
+        input_wire(product.in1, "A", -1)
+        input_wire(product.in2, "B", -1)
+        wire((-1, -0.68), (2.5, -0.68), (2.5, total.in2.y), total.in2)
+        elements.Label().at((-1.33, -0.68)).label("C", ofst=(0, 0))
+        wire(product.end, total.in1)
+        elements.Label().at((2.44, 0.52)).label("X", ofst=(0, 0))
+        output_wire(total.end, "Y")
+
+
+def terminal_count():
+    with schemdraw.Drawing(show=False, file=IMAGES / "terminal-count.svg"):
+        gate = logic.And(inputs=4).right().at((0, 0))
+        for number, bit in enumerate("₃₂₁₀", start=1):
+            input_wire(getattr(gate, f"in{number}"), f"Q{bit}", -0.85)
+        output_wire(gate.end, "Count = 15")
+
+
+def nand_and():
+    with schemdraw.Drawing(show=False, file=IMAGES / "nand-and.svg"):
+        first = logic.Nand().right().at((0, 0))
+        second = logic.Nand().right().at((3.65, 0))
+        input_wire(first.in1, "A", -0.8)
+        input_wire(first.in2, "B", -0.8)
+        branch = (2.95, 0)
+        wire(first.end, branch)
+        elements.Dot().at(branch)
+        for pin in (second.in1, second.in2):
+            wire(branch, (branch[0], pin.y), pin)
+        output_wire(second.end, "Y")
+
+
+def full_adder():
+    with schemdraw.Drawing(show=False, file=IMAGES / "full-adder.svg"):
+        parity = logic.Xor().right().at((0, 1.65))
+        total = logic.Xor().right().at((3.6, 1.9))
+        transfer = logic.And().right().at((3.6, -0.2))
+        generate = logic.And().right().at((0, -1.65))
+        carry = logic.Or().right().at((6.8, -0.95))
+
+        for top, bottom, name, x in [
+            (parity.in1, generate.in1, "A", -1.5),
+            (parity.in2, generate.in2, "B", -0.65),
+        ]:
+            junction = (x, top.y)
+            wire((x, 2.7), junction, (x, bottom.y), bottom)
+            wire(junction, top)
+            elements.Dot().at(junction)
+            elements.Label().at((x, 2.99)).label(name, ofst=(0, 0))
+
+        x_junction = (2.35, total.in2.y)
+        wire(parity.end, x_junction, total.in2)
+        wire(x_junction, (x_junction[0], transfer.in1.y), transfer.in1)
+        elements.Dot().at(x_junction)
+
+        cin_x = 3.03
+        cin_junction = (cin_x, total.in1.y)
+        wire((cin_x, 2.7), cin_junction, total.in1)
+        wire(cin_junction, (cin_x, transfer.in2.y), transfer.in2)
+        elements.Dot().at(cin_junction)
+        elements.Label().at((cin_x, 2.99)).label("Cᵢₙ", ofst=(0, 0))
+
+        wire(transfer.end, (6.2, transfer.end.y), (6.2, carry.in1.y), carry.in1)
+        wire(generate.end, (6.2, generate.end.y), (6.2, carry.in2.y), carry.in2)
+        output_wire(total.end, "Sum")
+        output_wire(carry.end, "Cₒᵤₜ")
+
+
+def nor_latch():
+    with schemdraw.Drawing(show=False, file=IMAGES / "nor-sr-latch.svg"):
+        q = logic.Nor().right().at((0, 1.35))
+        q_bar = logic.Nor().right().at((0, -1.35))
+        input_wire(q.in1, "R", -1.45)
+        input_wire(q_bar.in2, "S", -1.45)
+        for source, destination, label in [(q, q_bar.in1, "Q"), (q_bar, q.in2, "Q̅")]:
+            junction = (2.8, source.end.y)
+            wire(source.end, junction)
+            elements.Dot().at(junction)
+            wire(junction, (-0.55, destination.y), destination)
+            output_wire(junction, label)
+
+
+def cmos_inverter():
+    with schemdraw.Drawing(show=False, file=IMAGES / "cmos-inverter.svg"):
+        pmos = elements.PMos().at((0, 2.45))
+        nmos = elements.NMos().at((0, 0))
+        drain_junction = (0, 0.39)
+        wire(pmos.drain, drain_junction, nmos.drain)
+        elements.Dot().at(drain_junction)
+        elements.Line().at(drain_junction).right().length(1.15).label("Y", loc="right")
+        elements.Line().at(pmos.source).up().length(0.42).label("VDD", loc="top")
+        elements.Ground().at(nmos.source)
+        gate_junction = (-1.44, 0.39)
+        wire((-2.11, gate_junction[1]), gate_junction)
+        elements.Label().at((-2.43, gate_junction[1])).label("A", ofst=(0, 0))
+        elements.Dot().at(gate_junction)
+        for gate in (pmos, nmos):
+            wire(gate_junction, (gate_junction[0], gate.gate.y), gate.gate)
+        elements.Label().at((0.75, 1.62)).label("PMOS", ofst=(0, 0))
+        elements.Label().at((0.75, -0.84)).label("NMOS", ofst=(0, 0))
+
+
+def decoder():
+    with schemdraw.Drawing(show=False, file=IMAGES / "decoder-2-to-4.svg"):
+        for row, (a, b) in enumerate([("A′", "B′"), ("A′", "B"), ("A", "B′"), ("A", "B")]):
+            gate = logic.And().at((3.2, -1.1 * row)).right()
+            input_wire(gate.in1, a, 2.45)
+            input_wire(gate.in2, b, 2.45)
+            output_wire(gate.end, f"Y{'₀₁₂₃'[row]}")
+        for row, label in enumerate(("A", "B")):
+            inverter = logic.Not().right().length(1.25).anchor("start").at((-0.9, -0.9 - 1.45 * row))
+            input_wire(inverter.start, label, -1.5)
+            output_wire(inverter.end, label + "′")
+
+
 def waveform(name, traces, ticks=(), bands=(), edges=()):
     """Each trace gives (time, value) samples held until the following sample."""
     end = max(points[-1][0] for _, points in traces)
@@ -138,6 +271,95 @@ def waveform(name, traces, ticks=(), bands=(), edges=()):
 
 
 def main():
+    and_or()
+    terminal_count()
+    nand_and()
+    nor_latch()
+    cmos_inverter()
+    full_adder()
+    decoder()
+    graph("ripple-carry", """
+      rankdir=LR
+      c0 [label="C₀", shape=plaintext, style=""]
+      s0 [label="Bit 0 full adder"]
+      s1 [label="Bit 1 full adder"]
+      s2 [label="Bit 2 full adder"]
+      s3 [label="Bit 3 full adder"]
+      out [label="C₄", shape=plaintext, style=""]
+      c0 -> s0
+      s0 -> s1 [label="C₁"]
+      s1 -> s2 [label="C₂"]
+      s2 -> s3 [label="C₃"]
+      s3 -> out
+    """)
+    graph("counter-feedback", """
+      rankdir=LR
+      reg [label="4-bit register"]
+      inc [label="+1 incrementer"]
+      sel [label="Enable MUX"]
+      rst [label="Reset MUX"]
+      clk [label="Clock ↑", shape=plaintext, style=""]
+      out [label="Count", shape=plaintext, style=""]
+      zero [label="0000", shape=plaintext, style=""]
+      enable [label="Enable", shape=plaintext, style=""]
+      reset [label="Reset", shape=plaintext, style=""]
+      enable -> sel [label="Select"]
+      reset -> rst [label="Select"]
+      reg -> inc [label="Q"]
+      inc -> sel [label="1"]
+      reg -> sel [label="0"]
+      sel -> rst [label="0"]
+      zero -> rst [label="1"]
+      rst -> reg [label="D", constraint=false]
+      clk -> reg
+      reg -> out
+    """)
+    graph("fsm-architecture", """
+      rankdir=LR
+      input [label="Inputs", shape=plaintext, style=""]
+      next [label="Next-state logic"]
+      reg [label="State register"]
+      output [label="Output logic"]
+      y [label="Outputs", shape=plaintext, style=""]
+      input -> next
+      next -> reg [label="Next state"]
+      reg -> next [label="Current state", constraint=false]
+      reg -> output [label="Current state"]
+      output -> y
+      input -> output [label="Mealy only", style=dashed]
+    """)
+    graph("wait-done-fsm", """
+      rankdir=LR
+      reset [label="Reset", shape=plaintext, style=""]
+      wait [label="WAIT"]
+      done [label="DONE"]
+      reset -> wait
+      wait -> wait [label="Count ≠ 15"]
+      wait -> done [label="Count = 15"]
+      done -> done [label="Until reset"]
+    """)
+    waveform("latch-vs-dff", [
+        ("CLK / EN", [(0, 0), (2, 1), (6, 0), (8, 1), (12, 0)]),
+        ("D", [(0, 0), (1, 1), (4, 0), (7, 1), (10, 0), (12, 0)]),
+        ("Latch Q", [(0, 0), (2, 1), (4, 0), (8, 1), (10, 0), (12, 0)]),
+        ("DFF Q", [(0, 0), (2, 1), (12, 1)]),
+    ], ticks=[(2, "edge 1"), (6, "latch closes"), (8, "edge 2"), (12, "time →")], edges=[2, 6, 8])
+    waveform("counter-project-trace", [
+        ("CLK", [(0, 0), (1, 1), (2, 0), (3, 1), (4, 0), (5, 1),
+                 (6, 0), (7, 1), (8, 0), (9, 1), (10, 1)]),
+        ("Reset", [(0, 0), (8, 1), (10, 1)]),
+        ("Enable", [(0, 1), (10, 1)]),
+        ("Count[3]", [(0, 1), (5, 0), (10, 0)]),
+        ("Count[2]", [(0, 1), (5, 0), (10, 0)]),
+        ("Count[1]", [(0, 0), (1, 1), (5, 0), (10, 0)]),
+        ("Count[0]", [(0, 1), (1, 0), (3, 1), (5, 0), (7, 1), (9, 0), (10, 0)]),
+    ], ticks=[(1, "14"), (3, "15"), (5, "0"), (7, "1"), (9, "0")], edges=[1, 3, 5, 7, 9])
+    waveform("setup-violation", [
+        ("CLK", [(0, 0), (6, 1), (10, 1)]),
+        ("D (pass)", [(0, 0), (3, 1), (10, 1)]),
+        ("D (fail)", [(0, 0), (5.6, 1), (10, 1)]),
+    ], ticks=[(4.5, "setup starts"), (6, "capture"), (10, "time →")],
+        bands=[(4.5, 6, "setup")], edges=[4.5, 6])
     gates()
     half_adder()
     graph("binary-conversion", """

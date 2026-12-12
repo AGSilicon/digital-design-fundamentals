@@ -1,5 +1,29 @@
 # Boolean Algebra
 
+## First pass
+
+In [Logic Gates](../03_Logic_Gates/README.md#16-summary-of-basic-gates), the symbol tells you what the hardware does. Boolean algebra lets you write the same behavior as an expression. The counter uses that skill to recognize when all four bits are 1.
+
+Start with [operators](#4-boolean-operators) and [turning a truth table into an expression](#37-boolean-expression-from-truth-table). For example, `Y = AB + C` means form the AND of A and B, then OR that result with C.
+
+![A and B enter an AND gate, whose output enters an OR gate with C](../images/and-or.svg)
+
+| A | B | C | X = AB | Y = X + C |
+| --- | --- | --- | --- | --- |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 1 |
+
+<details>
+<summary>Trace the circuit for A = 0, B = 1, C = 0</summary>
+
+The AND output is 0. The OR receives 0 from that wire and 0 from C, so Y = 0.
+
+</details>
+
+Go deeper with [De Morgan’s rules](#25-de-morgans-theorems), [canonical SOP](#33-canonical-sop), and [Karnaugh maps](#44-karnaugh-maps) once you can work between a table, an expression and a circuit.
+
+**Next:** [build a 2:1 multiplexer from its expression](../04_Combinational_Logic/README.md#first-pass).
+
 ## Overview
 
 Boolean Algebra is the mathematical system used to represent, analyze, simplify, and optimize digital logic.
@@ -1332,6 +1356,10 @@ The two universal gates are:
 
 # 41. NAND as Universal Gate
 
+![Two NAND gate symbols, with the first output tied to both inputs of the second](../images/nand-and.svg)
+
+When both pins of a NAND receive the same signal, the gate inverts that signal. In this circuit, the second NAND inverts the first NAND’s output, so the combined circuit produces AND.
+
 ## NOT using NAND
 
 Connect both inputs together:
@@ -2502,57 +2530,3 @@ Therefore, mastering Boolean Algebra is an important step toward RTL Design, FPG
 * IEEE Standard Logic Symbols and Boolean Logic References
 * Verilog HDL References
 * Yosys Open SYnthesis Suite Documentation
-
----
-
-# Status
-
-* [ ] Introduction
-* [ ] Boolean Variables
-* [ ] Boolean Constants
-* [ ] Boolean Operators
-* [ ] AND Operation
-* [ ] OR Operation
-* [ ] NOT Operation
-* [ ] NAND Operation
-* [ ] NOR Operation
-* [ ] XOR Operation
-* [ ] XNOR Operation
-* [ ] Truth Tables
-* [ ] Boolean Expressions
-* [ ] Operator Precedence
-* [ ] Fundamental Boolean Laws
-* [ ] Identity Laws
-* [ ] Null/Dominance Laws
-* [ ] Idempotent Laws
-* [ ] Complement Laws
-* [ ] Involution Law
-* [ ] Commutative Laws
-* [ ] Associative Laws
-* [ ] Distributive Laws
-* [ ] Absorption Laws
-* [ ] De Morgan's Theorems
-* [ ] Principle of Duality
-* [ ] Boolean Simplification
-* [ ] SOP and POS
-* [ ] Minterms
-* [ ] Maxterms
-* [ ] Canonical SOP
-* [ ] Canonical POS
-* [ ] Truth Table Conversion
-* [ ] XOR/XNOR Algebra
-* [ ] Universal Gates
-* [ ] NAND Implementation
-* [ ] NOR Implementation
-* [ ] Karnaugh Maps
-* [ ] K-Map Grouping
-* [ ] Don't-Care Conditions
-* [ ] Prime Implicants
-* [ ] Essential Prime Implicants
-* [ ] Hazards
-* [ ] RTL Representation
-* [ ] Boolean Optimization
-* [ ] Synthesis
-* [ ] Worked Examples
-* [ ] Interview Questions
-* [ ] Practice Problems

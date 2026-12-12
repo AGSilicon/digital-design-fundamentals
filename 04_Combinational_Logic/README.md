@@ -1,5 +1,24 @@
 # Combinational Logic
 
+## First pass
+
+[Boolean Algebra](../02_Boolean_Algebra/README.md) lets you specify a gate’s behavior. Here you connect gates to make a circuit that selects a value, decodes a bit pattern, or adds two numbers. A counter needs both an adder and a way to select whether to keep the old value.
+
+Start with the [2:1 MUX](#20-21-multiplexer) and [half adder](#43-half-adder). Then follow carry from a [full adder](#44-full-adder) to a [ripple-carry adder](#45-ripple-carry-adder).
+
+For count `0011`, the incrementer computes `0100`. Wire the old count to MUX input 0 and the incremented count to input 1. With enable = 1, the MUX selects `0100`.
+
+<details>
+<summary>Predict the selected value when enable goes to 0</summary>
+
+The MUX selects input 0, so its output is the current count, `0011`. Storing that selected value at a clock edge will hold the count steady.
+
+</details>
+
+Go deeper with the [2-to-4 decoder](#30-2-to-4-decoder), encoder, comparator and ALU sections using the chapter index.
+
+**Next:** [store the selected value at a clock edge](../05_Sequential_Logic/README.md#first-pass).
+
 ## Overview
 
 Combinational Logic is a type of digital logic circuit in which the output depends only on the **current input values**.
@@ -205,8 +224,6 @@ After completing this chapter, you will be able to:
 109. Practice Problems
 110. Summary
 111. References
-112. Status
-
 ---
 
 # 1. Introduction
@@ -1106,6 +1123,10 @@ Decoder
 
 # 30. 2-to-4 Decoder
 
+![Two inverters create A′ and B′. Four AND gates combine A and B with their inversions to produce Y0 through Y3](../images/decoder-2-to-4.svg)
+
+Labels that repeat name the same signal. At A = 1 and B = 0, A and B′ are both 1, so only Y₂ is high. Compare that trace with the third row of the truth table.
+
 Inputs:
 
 ```text
@@ -1554,6 +1575,12 @@ XOR + AND
 
 # 44. Full Adder
 
+![Full-adder circuit with two XOR gates for Sum and two AND gates feeding an OR for Carry-out](../images/full-adder.svg)
+
+The first XOR computes A ⊕ B. Its output branches to the second XOR for Sum and to an AND for the carry. Filled dots mark connections. Wires crossing without a dot are separate signals.
+
+Trace A = 0, B = 1 and Cᵢₙ = 1. The first XOR produces 1, the second XOR produces 0, and the carry AND fed by Cᵢₙ produces 1. The two-bit result is `10₂`.
+
 A full adder adds:
 
 ```text
@@ -1603,6 +1630,10 @@ Cout = AB + Cin(A⊕B)
 ---
 
 # 45. Ripple Carry Adder
+
+![Four full-adder stages connected from bit zero to bit three, each passing its carry to the next stage](../images/ripple-carry.svg)
+
+Each stage receives its own bits Aᵢ and Bᵢ and produces Sᵢ. For `0011 + 0001` with C₀ = 0, bit 0 produces a carry, bit 1 passes it on, and bit 2 produces Sum = 1 and Carry = 0. The result is `0100`.
 
 To add multi-bit numbers, full adders can be connected together.
 
@@ -4552,106 +4583,3 @@ Otherwise, unintended storage such as a latch may be inferred.
 * Verilog HDL References
 * SystemVerilog IEEE Standard
 * Yosys Open SYnthesis Suite Documentation
-
----
-
-# 112. Status
-
-* [ ] Introduction
-* [ ] What is Combinational Logic?
-* [ ] Mathematical Model
-* [ ] Characteristics
-* [ ] Combinational vs Sequential Logic
-* [ ] Design Flow
-* [ ] Truth Tables
-* [ ] Boolean Expression Derivation
-* [ ] Boolean Simplification
-* [ ] SOP/POS Implementation
-* [ ] Minterm-Based Design
-* [ ] Maxterm-Based Design
-* [ ] Multiplexer
-* [ ] 2:1 MUX
-* [ ] 4:1 MUX
-* [ ] 8:1 MUX
-* [ ] MUX Function Generation
-* [ ] MUX Applications
-* [ ] Demultiplexer
-* [ ] 1:2 DEMUX
-* [ ] 1:4 DEMUX
-* [ ] DEMUX Applications
-* [ ] Decoder
-* [ ] 2-to-4 Decoder
-* [ ] 3-to-8 Decoder
-* [ ] Enable Logic
-* [ ] Decoder Applications
-* [ ] Encoder
-* [ ] 4-to-2 Encoder
-* [ ] Encoder Limitations
-* [ ] Priority Encoder
-* [ ] Comparator
-* [ ] 1-Bit Comparator
-* [ ] Multi-Bit Comparator
-* [ ] Magnitude Comparator
-* [ ] Half Adder
-* [ ] Full Adder
-* [ ] Ripple Carry Adder
-* [ ] Carry Propagation
-* [ ] Carry Lookahead Adder
-* [ ] Carry Select Adder
-* [ ] Binary Subtraction
-* [ ] Half Subtractor
-* [ ] Full Subtractor
-* [ ] Ripple Borrow Subtractor
-* [ ] Adder-Subtractor
-* [ ] Two's Complement Subtraction
-* [ ] BCD Adder
-* [ ] Parity
-* [ ] Parity Generator
-* [ ] Parity Checker
-* [ ] Even Parity
-* [ ] Odd Parity
-* [ ] Code Converters
-* [ ] Binary to Gray
-* [ ] Gray to Binary
-* [ ] Binary to BCD
-* [ ] BCD to Binary
-* [ ] Seven-Segment Decoder
-* [ ] Display Decoding
-* [ ] ALU
-* [ ] ALU Structure
-* [ ] Programmable Logic
-* [ ] PLA
-* [ ] PAL
-* [ ] ROM-Based Logic
-* [ ] Barrel Shifter
-* [ ] Shifter Datapaths
-* [ ] Tri-State and Bus Selection
-* [ ] Combinational Control Logic
-* [ ] Propagation Delay
-* [ ] Critical Path
-* [ ] Fan-In
-* [ ] Fan-Out
-* [ ] Hazards
-* [ ] Static Hazards
-* [ ] Dynamic Hazards
-* [ ] Glitches
-* [ ] Hazard-Free Logic
-* [ ] Combinational Loops
-* [ ] Verilog Combinational Logic
-* [ ] Continuous Assignment
-* [ ] always_comb
-* [ ] Blocking Assignment
-* [ ] Latch Prevention
-* [ ] case
-* [ ] if-else
-* [ ] casez
-* [ ] Gate-Level Modeling
-* [ ] Testbench
-* [ ] Icarus Verilog
-* [ ] GTKWave
-* [ ] Yosys Synthesis
-* [ ] Gate-Level Netlist
-* [ ] Worked Examples
-* [ ] Common Mistakes
-* [ ] Interview Questions
-* [ ] Practice Problems

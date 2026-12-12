@@ -1,5 +1,29 @@
 # Number Systems
 
+## First pass
+
+A circuit stores bits. Before you can read the value of the [4-bit counter](../08_Mini_Projects/README.md), you need to know how much each bit is worth.
+
+Start with [binary place value](#3-binary-number-system-base-2) and [binary addition](#7-binary-arithmetic). The counter uses both to advance one step per clock edge.
+
+| Bit position | 3 | 2 | 1 | 0 |
+| --- | ---: | ---: | ---: | ---: |
+| Place value | 8 | 4 | 2 | 1 |
+| Example `0101` | 0 | 1 | 0 | 1 |
+
+Only positions 2 and 0 are set, so the count is 4 + 1 = 5.
+
+<details>
+<summary>Predict the next four bits after 1111</summary>
+
+Adding 1 gives `10000`. A 4-bit register stores only the low four bits, `0000`. The leftmost 1 is the carry-out.
+
+</details>
+
+Go deeper with [base conversion](#6-number-system-conversion), [two’s complement](#10-twos-complement), and [signed versus unsigned overflow](#11-overflow). Hexadecimal is convenient when you inspect groups of four bits in a waveform.
+
+**Next:** [read basic gate symbols](../03_Logic_Gates/README.md#first-pass) and see how those same 0s and 1s control a circuit.
+
 ## Overview
 
 A **Number System** is a method of representing numbers using a set of symbols (digits). Every digital system, including computers, microprocessors, FPGAs, and ASICs, stores and processes information using number systems.
@@ -543,18 +567,3 @@ The fifth bit cannot be stored in a 4-bit register.
 * Digital Fundamentals — Thomas L. Floyd
 * Computer Organization and Design — Patterson & Hennessy
 * CMOS VLSI Design — Weste & Harris
-
----
-
-## Status
-
-* [x] Decimal Number System
-* [x] Binary Number System
-* [x] Octal Number System
-* [x] Hexadecimal Number System
-* [x] Number System Conversion
-* [x] Binary Arithmetic
-* [x] Signed Number Representation
-* [x] One's Complement
-* [x] Two's Complement
-* [x] Overflow

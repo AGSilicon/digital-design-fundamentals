@@ -1,5 +1,24 @@
 # Sequential Logic
 
+## First pass
+
+A [combinational MUX](../04_Combinational_Logic/README.md#20-21-multiplexer) computes what the next count should be. A register stores it, so the counter can use the stored value to compute the following count.
+
+Start with the [D flip-flop](#28-d-flip-flop). Compare its waveform to the [D latch](#18-d-latch), then trace the [counter feedback loop](#64-counter-design).
+
+For count 15 with enable = 1 and reset = 0, the incrementer presents 0 at the register input. The stored count stays 15 until the next rising clock edge. It becomes 0 after that edge.
+
+<details>
+<summary>What if reset and enable are both 1 at the rising edge?</summary>
+
+The project counter gives reset priority. The register stores 0, regardless of what the incrementer produced.
+
+</details>
+
+Go deeper with [latches](#12-latches), [synchronous and ripple counters](#54-ripple-counter), and the register examples in the chapter index.
+
+**Next:** [store a controller’s state instead of a numeric count](../06_Finite_State_Machines/README.md#first-pass).
+
 ## Overview
 
 Sequential Logic is a type of digital logic in which the output depends not only on the current inputs but also on the **previous state of the circuit**.
@@ -360,8 +379,6 @@ After completing this chapter, you will be able to:
 120. Practice Problems
 121. Summary
 122. References
-123. Status
-
 ---
 
 # 1. Introduction
@@ -761,17 +778,9 @@ R ─────→ Reset
 
 An SR latch can be constructed using two cross-coupled NOR gates.
 
-Conceptually:
+![Cross-coupled NOR latch. The top NOR receives R and Q-bar and outputs Q. The bottom NOR receives S and Q and outputs Q-bar.](../images/nor-sr-latch.svg)
 
-```text
-       ┌──── NOR ──── Q
-S ────→│
-       ↑             │
-       │             ↓
-       └──── NOR ←── Q'
-             ↑
-             R
-```
+Follow S = 1 and R = 0. The lower gate forces Q̅ = 0. The upper gate then sees two zeros, so Q = 1. When S returns to 0, the feedback keeps Q at 1. The diagonal wires cross without a junction dot, so they carry separate signals.
 
 The outputs feed back into the opposite gate.
 
@@ -841,6 +850,10 @@ This provides controlled storage.
 ---
 
 # 18. D Latch
+
+![An active-high latch changes when D changes during an enable-high interval, while a positive-edge D flip-flop changes only at rising edges](../images/latch-vs-dff.svg)
+
+Assume both outputs start at 0 and ignore propagation delay. At edge 1 both capture D = 1. When D falls while EN is high, the latch output falls immediately. The flip-flop keeps 1. The same distinction appears after edge 2.
 
 The D latch solves the invalid-input problem of the SR latch by deriving:
 
@@ -2115,6 +2128,10 @@ Modern synchronous systems generally use dedicated clock-management resources ra
 ---
 
 # 64. Counter Design
+
+![Counter feedback path from count register through incrementer, enable multiplexer, reset multiplexer and back to D](../images/counter-feedback.svg)
+
+The 0 and 1 labels next to MUX inputs are select values. Enable selects current count or count + 1. Reset selects that result or `0000`. The last MUX drives D, and the count register updates on the rising clock edge. The reset MUX comes last so reset takes priority.
 
 A general counter design process is:
 
@@ -4687,119 +4704,3 @@ ASICs
 * Verilog HDL References
 * SystemVerilog IEEE Standard
 * Yosys Open SYnthesis Suite Documentation
-
----
-
-# 123. Status
-
-* [ ] Introduction
-* [ ] Need for Sequential Logic
-* [ ] Memory
-* [ ] State
-* [ ] Feedback
-* [ ] Sequential Logic Model
-* [ ] Characteristics
-* [ ] Combinational vs Sequential
-* [ ] Synchronous Logic
-* [ ] Asynchronous Logic
-* [ ] Clock
-* [ ] Latches
-* [ ] SR Latch
-* [ ] NOR SR Latch
-* [ ] NAND SR Latch
-* [ ] Invalid State
-* [ ] Gated SR Latch
-* [ ] D Latch
-* [ ] Transparent Latch
-* [ ] Latch Applications
-* [ ] Flip-Flops
-* [ ] Latch vs Flip-Flop
-* [ ] Edge Triggering
-* [ ] Positive Edge
-* [ ] Negative Edge
-* [ ] SR Flip-Flop
-* [ ] JK Flip-Flop
-* [ ] D Flip-Flop
-* [ ] T Flip-Flop
-* [ ] Characteristic Tables
-* [ ] Excitation Tables
-* [ ] Characteristic Equations
-* [ ] Master-Slave Flip-Flop
-* [ ] Preset
-* [ ] Clear
-* [ ] Synchronous Reset
-* [ ] Asynchronous Reset
-* [ ] Reset Design
-* [ ] Initialization
-* [ ] Registers
-* [ ] Parallel Registers
-* [ ] Register Enable
-* [ ] Loadable Registers
-* [ ] Shift Registers
-* [ ] SISO
-* [ ] SIPO
-* [ ] PISO
-* [ ] PIPO
-* [ ] Universal Shift Register
-* [ ] Counter
-* [ ] Asynchronous Counter
-* [ ] Ripple Counter
-* [ ] Synchronous Counter
-* [ ] Up Counter
-* [ ] Down Counter
-* [ ] Up/Down Counter
-* [ ] MOD-N Counter
-* [ ] Decade Counter
-* [ ] Ring Counter
-* [ ] Johnson Counter
-* [ ] Frequency Division
-* [ ] Counter Design
-* [ ] Timing
-* [ ] Setup Time
-* [ ] Hold Time
-* [ ] Clock-to-Q Delay
-* [ ] Propagation Delay
-* [ ] Clock Period
-* [ ] Maximum Frequency
-* [ ] Clock Skew
-* [ ] Clock Jitter
-* [ ] Timing Diagrams
-* [ ] Timing Violations
-* [ ] Metastability
-* [ ] Synchronizers
-* [ ] Two-Flip-Flop Synchronizer
-* [ ] CDC
-* [ ] Pulse Synchronization
-* [ ] Handshake Synchronization
-* [ ] Asynchronous FIFO
-* [ ] Race Conditions
-* [ ] State
-* [ ] FSM
-* [ ] Moore Machine
-* [ ] Mealy Machine
-* [ ] State Diagram
-* [ ] State Table
-* [ ] State Transition
-* [ ] State Encoding
-* [ ] Binary Encoding
-* [ ] One-Hot Encoding
-* [ ] Gray Encoding
-* [ ] FSM Design
-* [ ] Sequential RTL
-* [ ] always_ff
-* [ ] Nonblocking Assignment
-* [ ] Reset Coding
-* [ ] Enable Coding
-* [ ] Register Coding
-* [ ] Counter Coding
-* [ ] Shift Register Coding
-* [ ] FSM Coding
-* [ ] Simulation
-* [ ] Testbench
-* [ ] GTKWave
-* [ ] Yosys Synthesis
-* [ ] Sequential Netlist
-* [ ] Worked Examples
-* [ ] Common Mistakes
-* [ ] Interview Questions
-* [ ] Practice Problems
