@@ -1,5 +1,18 @@
 # Mini Projects
 
+## First pass
+
+Use the skills together. [Read the count bits](../01_Number_Systems/README.md), [trace the MUX](../04_Combinational_Logic/README.md#20-21-multiplexer), then [follow the register at each edge](../05_Sequential_Logic/README.md#64-counter-design). The testbench below checks that the counter resets, increments, holds and wraps.
+
+Before running it, predict one rising edge with `count = 15`, reset = 0 and enable = 1. Compare your prediction with the expected trace below.
+
+<details>
+<summary>Check your prediction</summary>
+
+The incrementer produces 0 in four bits. Enable selects that value, and the register stores 0 at the rising edge. When enable is 0, the register keeps 15 instead.
+
+</details>
+
 ## Build a 4-bit counter
 
 The counter samples `reset` and `enable` on each rising clock edge. Reset has priority. When enabled, the counter advances modulo 16, wrapping from 15 to 0.
@@ -88,6 +101,20 @@ iverilog -g2012 -s counter_tb -o counter.vvp counter.v counter_tb.v
 vvp counter.vvp
 gtkwave counter.vcd
 ```
+
+### Compare the expected trace
+
+Read count immediately after each rising edge. These are the final five checked edges in the testbench. The labels under the waveform give the count after each edge.
+
+![Clock, reset, enable and count-bit waveforms show 14, 15, 0, 1 and then reset to 0](../images/counter-project-trace.svg)
+
+| Rising edge | Reset | Enable | Count before edge | Count after edge |
+| --- | --- | --- | --- | --- |
+| 1 | 0 | 1 | 13 | 14 |
+| 2 | 0 | 1 | 14 | 15 |
+| 3 | 0 | 1 | 15 | 0 |
+| 4 | 0 | 1 | 0 | 1 |
+| 5 | 1 | 1 | 1 | 0 |
 
 In GTKWave, add `clk`, `reset`, `enable` and `count` to the trace. Look for the hold at 1, the rollover from 15 to 0, and the final reset while enable remains high.
 

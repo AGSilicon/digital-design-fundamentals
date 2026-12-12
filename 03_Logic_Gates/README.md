@@ -1,5 +1,26 @@
 # Logic Gates
 
+## First pass
+
+[Number Systems](../01_Number_Systems/README.md) uses bits to represent a number. Here each bit is also a signal on a wire. The gate shape tells you how the output depends on those signals.
+
+Start with [AND, OR and NOT](#16-summary-of-basic-gates), then [follow an AND output into an OR gate](#23-logic-circuit-from-boolean-expression). Read each input wire before trying to predict the final output.
+
+The counter lesson uses the same idea to detect its maximum. A four-input AND gate can read the four count bits and output 1 exactly at `1111`.
+
+![Four counter bits enter a four-input AND symbol. Its output flags count 15.](../images/terminal-count.svg)
+
+<details>
+<summary>Will a four-input AND flag the count 1110?</summary>
+
+No. Bit 0 is 0, so the AND output is 0. At `1111` each input is 1 and the output is 1.
+
+</details>
+
+Go deeper by [building AND using NAND gates](#20-nand-as-universal-gate), then use [CMOS gates](#40-cmos-logic-gates) to explore the transistor implementation.
+
+**Next:** [write gate behavior as a Boolean expression](../02_Boolean_Algebra/README.md#first-pass).
+
 ## Overview
 
 Logic Gates are the fundamental building blocks of digital electronic circuits.
@@ -139,8 +160,6 @@ After completing this chapter, you will be able to:
 62. Practice Problems
 63. Summary
 64. References
-65. Status
-
 ---
 
 # 1. Introduction
@@ -765,6 +784,10 @@ OR
 
 # 20. NAND as Universal Gate
 
+![Two NAND gates implement AND by feeding the first gate’s output to both inputs of the second](../images/nand-and.svg)
+
+The filled junction shows that the first result reaches both pins of the last NAND. Trace A = B = 1. The first gate gives 0, then the tied-input NAND gives 1.
+
 ## NOT Using NAND
 
 Connect both NAND inputs to the same signal:
@@ -981,14 +1004,9 @@ Implement it using an AND gate.
 
 OR the result with `C`.
 
-Circuit:
+![The AND gate combines A and B into X. The OR gate combines X and C into Y](../images/and-or.svg)
 
-```text
-A ──┐
-    AND ── X ──┐
-B ──┘          OR ── Y
-C ─────────────┘
-```
+Trace A = 1, B = 0, C = 1. The AND produces X = 0, but C = 1 drives the OR output high.
 
 ---
 
@@ -1515,19 +1533,9 @@ A CMOS inverter contains:
 * One PMOS
 * One NMOS
 
-Conceptually:
+![CMOS inverter schematic with PMOS from VDD to Y, NMOS from Y to ground, and A driving both gates](../images/cmos-inverter.svg)
 
-```text
-        VDD
-         |
-        PMOS
-         |
-A -------+------ Y
-         |
-        NMOS
-         |
-        GND
-```
+Follow A to the two transistor gates. The drains meet at Y, where the PMOS can pull the output up to VDD and the NMOS can pull it down to ground.
 
 Operation:
 
@@ -2893,68 +2901,3 @@ Processor / CPU
 * CMOS VLSI Design — Weste & Harris
 * Verilog HDL References
 * Yosys Open SYnthesis Suite Documentation
-
----
-
-# 65. Status
-
-* [ ] Introduction
-* [ ] Digital Logic
-* [ ] Logic Levels
-* [ ] Logic Gate Definition
-* [ ] Logic Gate Representation
-* [ ] Truth Tables
-* [ ] Boolean Expressions
-* [ ] AND Gate
-* [ ] OR Gate
-* [ ] NOT Gate
-* [ ] Buffer
-* [ ] NAND Gate
-* [ ] NOR Gate
-* [ ] XOR Gate
-* [ ] XNOR Gate
-* [ ] Multi-Input Gates
-* [ ] Cascaded Gates
-* [ ] Universal Gates
-* [ ] NAND as Universal Gate
-* [ ] NOR as Universal Gate
-* [ ] Gate Implementation
-* [ ] Boolean Expression to Circuit
-* [ ] Circuit to Boolean Expression
-* [ ] Gate-Level Design Flow
-* [ ] Positive and Negative Logic
-* [ ] Active-High and Active-Low
-* [ ] Bubble Logic
-* [ ] Tri-State Buffer
-* [ ] Enable Logic
-* [ ] Propagation Delay
-* [ ] Rise Time
-* [ ] Fall Time
-* [ ] Fan-In
-* [ ] Fan-Out
-* [ ] Noise Margin
-* [ ] Logic Families
-* [ ] TTL
-* [ ] CMOS
-* [ ] CMOS Inverter
-* [ ] CMOS NAND
-* [ ] CMOS NOR
-* [ ] Open-Collector
-* [ ] Open-Drain
-* [ ] Wired Logic
-* [ ] Schmitt Trigger
-* [ ] Logic Parameters
-* [ ] Static Power
-* [ ] Dynamic Power
-* [ ] Logic Hazards
-* [ ] Gate-Level Verilog
-* [ ] Verilog Gate Primitives
-* [ ] Icarus Verilog Simulation
-* [ ] GTKWave
-* [ ] RTL-to-Gate Flow
-* [ ] Logic Synthesis
-* [ ] Gate-Level Netlist
-* [ ] Worked Examples
-* [ ] Common Mistakes
-* [ ] Interview Questions
-* [ ] Practice Problems

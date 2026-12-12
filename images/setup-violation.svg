@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 259">
+<rect width="100%" height="100%" rx="12" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif" font-size="14" fill="#15334a">
+<rect x="352.0" y="35" width="84.0" height="173" fill="#fbe9b5"/>
+<text x="394.0" y="24" text-anchor="middle">setup</text>
+<path d="M352.0 36 V211" stroke="#967249" stroke-dasharray="5 4"/>
+<path d="M436.0 36 V211" stroke="#967249" stroke-dasharray="5 4"/>
+<text x="22" y="66">CLK</text>
+<path d="M100.0 73 H436.0 V51 H660.0 V51" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="125">D (pass)</text>
+<path d="M100.0 132 H268.0 V110 H660.0 V110" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="184">D (fail)</text>
+<path d="M100.0 191 H413.6 V169 H660.0 V169" fill="none" stroke="#057366" stroke-width="3"/>
+<path d="M100 222 H660" stroke="#34556a"/>
+<path d="M352.0 218 v8" stroke="#34556a"/>
+<text x="352.0" y="244" text-anchor="middle">setup starts</text>
+<path d="M436.0 218 v8" stroke="#34556a"/>
+<text x="436.0" y="244" text-anchor="middle">capture</text>
+<path d="M660.0 218 v8" stroke="#34556a"/>
+<text x="660.0" y="244" text-anchor="middle">time →</text>
+</g></svg>

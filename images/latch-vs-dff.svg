@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 318">
+<rect width="100%" height="100%" rx="12" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif" font-size="14" fill="#15334a">
+<path d="M193.33333333333331 36 V270" stroke="#967249" stroke-dasharray="5 4"/>
+<path d="M380.0 36 V270" stroke="#967249" stroke-dasharray="5 4"/>
+<path d="M473.3333333333333 36 V270" stroke="#967249" stroke-dasharray="5 4"/>
+<text x="22" y="66">CLK / EN</text>
+<path d="M100.0 73 H193.33333333333331 V51 H380.0 V73 H473.3333333333333 V51 H660.0 V73" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="125">D</text>
+<path d="M100.0 132 H146.66666666666666 V110 H286.66666666666663 V132 H426.6666666666667 V110 H566.6666666666667 V132 H660.0 V132" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="184">Latch Q</text>
+<path d="M100.0 191 H193.33333333333331 V169 H286.66666666666663 V191 H473.3333333333333 V169 H566.6666666666667 V191 H660.0 V191" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="243">DFF Q</text>
+<path d="M100.0 250 H193.33333333333331 V228 H660.0 V228" fill="none" stroke="#057366" stroke-width="3"/>
+<path d="M100 281 H660" stroke="#34556a"/>
+<path d="M193.33333333333331 277 v8" stroke="#34556a"/>
+<text x="193.33333333333331" y="303" text-anchor="middle">edge 1</text>
+<path d="M380.0 277 v8" stroke="#34556a"/>
+<text x="380.0" y="303" text-anchor="middle">latch closes</text>
+<path d="M473.3333333333333 277 v8" stroke="#34556a"/>
+<text x="473.3333333333333" y="303" text-anchor="middle">edge 2</text>
+<path d="M660.0 277 v8" stroke="#34556a"/>
+<text x="660.0" y="303" text-anchor="middle">time →</text>
+</g></svg>

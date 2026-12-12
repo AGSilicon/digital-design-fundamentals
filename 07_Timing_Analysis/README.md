@@ -1,5 +1,22 @@
 # Timing Analysis
 
+## First pass
+
+The [counter’s feedback circuit](../05_Sequential_Logic/README.md#64-counter-design) has a real delay. After one clock edge, the register output changes, then the incrementer and MUX respond. The updated input must reach the register before the next capture edge.
+
+Start with [setup](#14-setup-time), [hold](#15-hold-time), and the [launch-to-capture path](#21-launch-and-capture-flip-flops). Assume a 10 ns period, 1 ns clock-to-Q delay, 6 ns of combinational delay and a 1 ns setup requirement, with no skew or uncertainty. The data arrives 7 ns after launch and is required at 9 ns, giving 2 ns setup slack.
+
+<details>
+<summary>Predict setup slack if the same circuit uses a 7 ns period</summary>
+
+The data still arrives at 7 ns. It is now required at 6 ns, so slack is −1 ns and setup fails in this simplified case.
+
+</details>
+
+Go deeper with [slack](#25-timing-slack), clock skew, constraints and clock-domain crossings. A functional simulation checks behavior for the applied inputs. Static timing analysis checks the delays against the design’s timing constraints.
+
+**Next:** [verify the counter’s behavior in simulation](../08_Mini_Projects/README.md#first-pass).
+
 ## Overview
 
 Timing analysis is the study of **when signals change, how long they take to propagate, and whether a synchronous digital circuit can operate correctly at a given clock frequency**.
@@ -191,8 +208,6 @@ After completing this chapter, you should be able to:
 108. Complete Timing Analysis Flow
 109. Summary
 110. References
-111. Status
-
 ---
 
 # 1. Introduction
@@ -1202,6 +1217,10 @@ Data must not arrive before the minimum required time.
 ---
 
 # 42. Setup Timing Example
+
+![Two data traces around a capture edge. The passing trace settles before the setup window; the failing trace changes inside it](../images/setup-violation.svg)
+
+Both data signals are high at the capture edge. Only the passing trace has stayed stable for the full setup window. The failing trace violates the requirement, so the captured value is not guaranteed by the timing specification.
 
 Given:
 
@@ -3219,61 +3238,3 @@ RELIABLE HARDWARE
 8. IEEE SystemVerilog documentation
 9. FPGA vendor timing-analysis documentation
 10. Yosys and open-source synthesis documentation
-
----
-
-# 111. Status
-
-- [x] Introduction
-- [x] Need for Timing Analysis
-- [x] Propagation Delay
-- [x] Contamination Delay
-- [x] Rise/Fall Time
-- [x] Gate Delay
-- [x] Combinational Timing
-- [x] Sequential Timing
-- [x] Clock-to-Q
-- [x] Setup Time
-- [x] Hold Time
-- [x] Recovery
-- [x] Removal
-- [x] Timing Diagrams
-- [x] Launch/Capture
-- [x] Setup Analysis
-- [x] Hold Analysis
-- [x] Fmax
-- [x] Slack
-- [x] Critical Path
-- [x] Clock Skew
-- [x] Clock Jitter
-- [x] Clock Uncertainty
-- [x] Clock Latency
-- [x] Clock Tree
-- [x] Metastability
-- [x] Synchronizers
-- [x] CDC
-- [x] Pulse Synchronization
-- [x] Async FIFO Concepts
-- [x] Hazards
-- [x] Race Conditions
-- [x] STA
-- [x] Timing Constraints
-- [x] False Paths
-- [x] Multicycle Paths
-- [x] Timing Corners
-- [x] PVT
-- [x] FPGA Timing
-- [x] ASIC Timing
-- [x] Timing Reports
-- [x] Timing Optimization
-- [x] Pipelining
-- [x] Retiming
-- [x] Fanout
-- [x] Reset Timing
-- [x] Timing Closure
-- [x] GATE Concepts
-- [x] Numerical Problems
-- [x] Interview Questions
-- [x] Practice Problems
-- [x] Formula Sheet
-- [x] Summary

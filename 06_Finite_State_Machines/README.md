@@ -1,5 +1,32 @@
 # Finite State Machines (FSM)
 
+## First pass
+
+The [counter](../05_Sequential_Logic/README.md#64-counter-design) stores a number. A state machine stores which step of a process it is in. Both use combinational logic to compute what the register should store next.
+
+Begin by tracing the [overlapping sequence detector](#49-overlapping-sequence-detector), then connect the arrows in its state diagram to the [state register and next-state logic](#14-basic-fsm-architecture).
+
+The same idea can control a timed operation. A controller in WAIT can watch the counter’s terminal-count flag `count == 15`. If the flag is 0, WAIT is its next state. If the flag is 1, DONE is its next state. The state register captures that decision on a rising edge.
+
+![Reset starts in WAIT; the controller stays there while Count is below 15, then enters DONE until reset](../images/wait-done-fsm.svg)
+
+| Current state | Count = 15 | Next state with reset off |
+| --- | --- | --- |
+| WAIT | 0 | WAIT |
+| WAIT | 1 | DONE |
+| DONE | Either | DONE |
+
+<details>
+<summary>Trace two edges: the controller starts in WAIT, and the count before each edge is 14 then 15</summary>
+
+The first edge stores WAIT again because the flag is 0. The second edge stores DONE because the flag is 1. If the counter also wraps at that edge, the state decision still came from the count of 15 before the edge.
+
+</details>
+
+Go deeper with Moore and Mealy outputs and state encoding once you can trace the current state, input and next state by hand.
+
+**Next:** [check that a next-state or next-count value reaches its register in time](../07_Timing_Analysis/README.md#first-pass).
+
 ## Overview
 
 A **Finite State Machine (FSM)** is a sequential digital system that can exist in a finite number of defined states and move from one state to another according to input conditions and clock events.
@@ -182,8 +209,6 @@ After completing this chapter, you should be able to:
 112. Complete FSM Design Flow
 113. Summary
 114. References
-115. Status
-
 ---
 
 # 1. Introduction
@@ -605,6 +630,10 @@ Output = F(Current State, Inputs)
 ---
 
 # 14. Basic FSM Architecture
+
+![Next-state logic feeds a state register, whose current state feeds back and goes to the output logic. A dashed input path applies to Mealy outputs](../images/fsm-architecture.svg)
+
+The register remembers the current state. The next-state logic uses that state and the inputs to compute its replacement. Moore outputs depend on the current state. Mealy outputs can also depend directly on the inputs.
 
 ```text
                          Inputs
@@ -4176,65 +4205,3 @@ Understanding FSMs deeply is essential for becoming proficient in RTL and digita
 8. Patterson & Hennessy — *Computer Organization and Design*
 9. IEEE SystemVerilog language references
 10. Yosys documentation and RTL synthesis resources
-
----
-
-# 115. Status
-
-- [x] Introduction
-- [x] Need for FSM
-- [x] States
-- [x] Inputs
-- [x] Outputs
-- [x] Transitions
-- [x] Current State
-- [x] Next State
-- [x] State Register
-- [x] Next-State Logic
-- [x] Output Logic
-- [x] FSM Architecture
-- [x] Mathematical Model
-- [x] Synchronous FSM
-- [x] Asynchronous FSM
-- [x] Moore FSM
-- [x] Mealy FSM
-- [x] Moore vs Mealy
-- [x] State Diagrams
-- [x] State Tables
-- [x] State Encoding
-- [x] Binary Encoding
-- [x] One-Hot Encoding
-- [x] Gray Encoding
-- [x] State Minimization
-- [x] Equivalent States
-- [x] Reachable/Unreachable States
-- [x] Illegal States
-- [x] State Recovery
-- [x] Reset
-- [x] Sequence Detectors
-- [x] Overlapping Detection
-- [x] Non-Overlapping Detection
-- [x] Traffic Light Controller
-- [x] Vending Machine
-- [x] Elevator Controller
-- [x] Digital Lock
-- [x] UART Controller
-- [x] Handshake Controller
-- [x] Protocol Controller
-- [x] FSM + Counter
-- [x] FSM + Datapath
-- [x] CPU Control
-- [x] RISC-V Control
-- [x] RTL Coding
-- [x] SystemVerilog
-- [x] Verification
-- [x] Assertions
-- [x] GTKWave
-- [x] Yosys
-- [x] Synthesis
-- [x] FPGA Implementation
-- [x] ASIC Implementation
-- [x] Debugging
-- [x] Interview Questions
-- [x] Practice Problems
-- [x] Summary

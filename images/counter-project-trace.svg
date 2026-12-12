@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 495">
+<rect width="100%" height="100%" rx="12" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif" font-size="14" fill="#15334a">
+<path d="M156.0 36 V447" stroke="#967249" stroke-dasharray="5 4"/>
+<path d="M268.0 36 V447" stroke="#967249" stroke-dasharray="5 4"/>
+<path d="M380.0 36 V447" stroke="#967249" stroke-dasharray="5 4"/>
+<path d="M492.0 36 V447" stroke="#967249" stroke-dasharray="5 4"/>
+<path d="M604.0 36 V447" stroke="#967249" stroke-dasharray="5 4"/>
+<text x="22" y="66">CLK</text>
+<path d="M100.0 73 H156.0 V51 H212.0 V73 H268.0 V51 H324.0 V73 H380.0 V51 H436.0 V73 H492.0 V51 H548.0 V73 H604.0 V51 H660.0 V51" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="125">Reset</text>
+<path d="M100.0 132 H548.0 V110 H660.0 V110" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="184">Enable</text>
+<path d="M100.0 169 H660.0 V169" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="243">Count[3]</text>
+<path d="M100.0 228 H380.0 V250 H660.0 V250" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="302">Count[2]</text>
+<path d="M100.0 287 H380.0 V309 H660.0 V309" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="361">Count[1]</text>
+<path d="M100.0 368 H156.0 V346 H380.0 V368 H660.0 V368" fill="none" stroke="#057366" stroke-width="3"/>
+<text x="22" y="420">Count[0]</text>
+<path d="M100.0 405 H156.0 V427 H268.0 V405 H380.0 V427 H492.0 V405 H604.0 V427 H660.0 V427" fill="none" stroke="#057366" stroke-width="3"/>
+<path d="M100 458 H660" stroke="#34556a"/>
+<path d="M156.0 454 v8" stroke="#34556a"/>
+<text x="156.0" y="480" text-anchor="middle">14</text>
+<path d="M268.0 454 v8" stroke="#34556a"/>
+<text x="268.0" y="480" text-anchor="middle">15</text>
+<path d="M380.0 454 v8" stroke="#34556a"/>
+<text x="380.0" y="480" text-anchor="middle">0</text>
+<path d="M492.0 454 v8" stroke="#34556a"/>
+<text x="492.0" y="480" text-anchor="middle">1</text>
+<path d="M604.0 454 v8" stroke="#34556a"/>
+<text x="604.0" y="480" text-anchor="middle">0</text>
+</g></svg>

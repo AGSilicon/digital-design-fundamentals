@@ -34,20 +34,22 @@ Y starts at **0**. When A turns on, both inputs are 1 and Y becomes **1**. When 
 
 ## Your first pass through the course
 
-Follow one row at a time. Open the linked section, work the checkpoint on paper, and then move on. Open **Jump to a section** within a chapter whenever you want more examples.
+Follow the route below. Each chapter opens with a **First pass** section that tells you why the topic matters, gives you a worked example and a prediction you can check. Use **Jump to a section** for the full reference and advanced topics.
 
-| Read | Before moving on |
+The course follows a 4-bit counter. You’ll learn how to read its bits, detect its last count, compute its next value, store that value at a clock edge, and test the result.
+
+| Go to | What you’ll use it for |
 | --- | --- |
-| [1. Binary numbers](../01_Number_Systems/README.md#3-binary-number-system-base-2) | Explain why `101₂` is 5 using the place values 4, 2 and 1. |
-| [2. Boolean operators](../02_Boolean_Algebra/README.md#4-boolean-operators) | Say what AND, OR and NOT do using a single example each. |
-| [3. Gate symbols](../03_Logic_Gates/README.md#16-summary-of-basic-gates) | Find AND and OR in the figure and identify which symbols have an inversion bubble. |
-| [4. Half adder](../04_Combinational_Logic/README.md#43-half-adder) | Trace Sum and Carry for A = B = 1. |
-| [5. D flip-flop](../05_Sequential_Logic/README.md#28-d-flip-flop) | Find a rising clock edge in the waveform and say which D value is captured there. |
-| [6. Overlapping sequence detector](../06_Finite_State_Machines/README.md#49-overlapping-sequence-detector) | Follow the arrows for input `10101` and mark the two detections. |
-| [7. Setup and hold](../07_Timing_Analysis/README.md#14-setup-time) | Point to the setup window before the edge and the hold window after it. |
-| [8. Counter project](../08_Mini_Projects/README.md#build-a-4-bit-counter) | Predict what happens on reset, and what follows count 15 when enabled. |
+| [Number Systems](../01_Number_Systems/README.md#first-pass) | Read the stored bits as a number and predict why 15 wraps to 0. |
+| [Logic Gates](../03_Logic_Gates/README.md#first-pass) | Read the standard symbols and detect when all count bits are 1. |
+| [Boolean Algebra](../02_Boolean_Algebra/README.md#first-pass) | Describe gate behavior with a truth table and an expression. |
+| [Combinational Logic](../04_Combinational_Logic/README.md#first-pass) | Add 1 and choose between the current and next count. |
+| [Sequential Logic](../05_Sequential_Logic/README.md#first-pass) | Store the chosen count at a clock edge. |
+| [Finite State Machines](../06_Finite_State_Machines/README.md#first-pass) | Use the last count to move a controller from WAIT to DONE. |
+| [Timing Analysis](../07_Timing_Analysis/README.md#first-pass) | Check whether the new value can arrive before the next edge. |
+| [Mini Projects](../08_Mini_Projects/README.md#first-pass) | Compare your predictions with a testbench and waveform. |
 
-**[Continue to binary numbers](../01_Number_Systems/README.md#3-binary-number-system-base-2)**
+**[Continue to Number Systems](../01_Number_Systems/README.md#first-pass)**
 
 ## When a diagram looks unfamiliar
 
