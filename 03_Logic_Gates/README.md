@@ -357,6 +357,10 @@ These expressions describe the mathematical behavior of the gates.
 
 The AND gate produces `1` only when **all inputs are `1`**.
 
+![D-shaped AND symbol with two input wires, A and B, and one output wire, Y](../images/and-gate.svg)
+
+Read the wires into the flat side and the result from the curved side.
+
 ### Boolean Expression
 
 For two inputs:

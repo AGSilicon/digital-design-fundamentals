@@ -44,6 +44,48 @@ def gates():
             elements.Label().at(gate.end).label("Y", loc="right")
 
 
+def and_gate():
+    with schemdraw.Drawing(show=False, file=IMAGES / "and-gate.svg"):
+        gate = logic.And().right().at((0, 0))
+        for label, pin in (("A", gate.in1), ("B", gate.in2)):
+            elements.Line().at((-0.7, pin.y)).to(pin)
+            elements.Label().at((-0.95, pin.y)).label(label, ofst=(0, 0))
+        elements.Line().at(gate.end).right().length(0.7).label("Y", loc="right")
+
+
+def multiplexer():
+    with schemdraw.Drawing(show=False, file=IMAGES / "mux-gates.svg"):
+        upper = logic.And().right().at((3.6, 1.2))
+        lower = logic.And().right().at((3.6, -1.2))
+        combine = logic.Or().right().at((6.5, 0))
+        inverter = logic.Not().right().length(1.45).anchor("start").at((1.15, upper.in2.y))
+
+        top_wire_y = upper.in1.y + 0.6
+        elements.Line().at((0, top_wire_y)).to((upper.in1.x - 0.35, top_wire_y))
+        elements.Line().to((upper.in1.x - 0.35, upper.in1.y))
+        elements.Line().to(upper.in1)
+        elements.Line().at((0, lower.in2.y)).to(lower.in2)
+        for label, y in (("I₀", top_wire_y), ("S", 0), ("I₁", lower.in2.y)):
+            elements.Label().at((-0.27, y)).label(label, ofst=(0, 0))
+
+        junction = (0.72, 0)
+        elements.Line().at((0, 0)).to(junction)
+        elements.Dot().at(junction)
+        elements.Line().at(junction).to((junction[0], inverter.start.y))
+        elements.Line().to(inverter.start)
+        elements.Line().at(inverter.end).to(upper.in2)
+        elements.Label().at((2.95, upper.in2.y - 0.28)).label("S′", ofst=(0, 0))
+        elements.Line().at(junction).to((junction[0], lower.in1.y))
+        elements.Line().to(lower.in1)
+
+        for gate, pin in ((upper, combine.in1), (lower, combine.in2)):
+            bend_x = (gate.end.x + pin.x) / 2
+            elements.Line().at(gate.end).to((bend_x, gate.end.y))
+            elements.Line().to((bend_x, pin.y))
+            elements.Line().to(pin)
+        elements.Line().at(combine.end).right().length(0.5).label("Y", loc="right")
+
+
 def half_adder():
     with schemdraw.Drawing(show=False, file=IMAGES / "half-adder.svg"):
         total = logic.Xor().right().at((0, 0)).label("XOR", loc="top")
@@ -109,24 +151,8 @@ def main():
       next -> divide
       done -> read [label="Yes"]
     """)
-    graph("mux-gates", """
-      rankdir=LR
-      d0 [label="D₀", shape=plaintext, style=""]
-      d1 [label="D₁", shape=plaintext, style=""]
-      s [label="S", shape=plaintext, style=""]
-      inv [label="NOT"]
-      a [label="AND"]
-      b [label="AND"]
-      join [label="OR"]
-      y [label="Y", shape=plaintext, style=""]
-      d0 -> a
-      s -> inv -> a
-      s -> b
-      d1 -> b
-      a -> join
-      b -> join
-      join -> y
-    """)
+    and_gate()
+    multiplexer()
     graph("mealy-101", """
       rankdir=LR
       reset [label="Reset", shape=plaintext, style=""]

@@ -1,34 +1,8 @@
 # Digital Design Fundamentals
 
-<div align="center">
+Learn how bits become decisions, circuits, and eventually working hardware.
 
-![GitHub last commit](https://img.shields.io/github/last-commit/AGSilicon/digital-design-fundamentals)
-![GitHub repo size](https://img.shields.io/github/repo-size/AGSilicon/digital-design-fundamentals)
-![GitHub stars](https://img.shields.io/github/stars/AGSilicon/digital-design-fundamentals?style=social)
-![License](https://img.shields.io/github/license/AGSilicon/digital-design-fundamentals)
-
-A complete Digital Design learning repository built from scratch using **Verilog HDL**.
-
-Theory • RTL Design • Testbenches • Waveforms • Projects • Notes
-
-</div>
-
----
-
-## About
-
-This repository documents my journey from Digital Design fundamentals to RTL Design and Computer Architecture.
-
-The goal is to build a strong foundation for:
-
-- Digital Logic Design
-- RTL Design
-- FPGA Development
-- ASIC Design
-- Verification Engineering
-- RISC-V Processor Design
-
----
+**New to digital design? [Start your first lesson](docs/start-here.md).** You’ll read a gate symbol, predict its output, and see where to go next. You only need basic arithmetic.
 
 ## Learning Roadmap
 
@@ -43,7 +17,7 @@ The goal is to build a strong foundation for:
 | [7. Timing Analysis](07_Timing_Analysis/README.md) | Identify setup and hold windows and calculate timing slack. |
 | [8. Mini Projects](08_Mini_Projects/README.md) | Build and simulate a counter with a self-checking testbench. |
 
-Start with Chapter 1, or use the website search to jump to a topic. Each chapter's section index links to definitions, worked examples, and practice questions.
+Already looking for a topic? Use the search at the top of the website. Inside a chapter, open **Jump to a section** to find examples, revision notes, and exercises.
 
 ## Tools
 

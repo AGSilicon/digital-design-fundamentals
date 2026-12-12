@@ -65,7 +65,8 @@ def stage():
         target.parent.mkdir(exist_ok=True)
         target.write_text(normalize_headings(chapter.read_text(encoding="utf-8")), encoding="utf-8")
     (SOURCE / "docs").mkdir(exist_ok=True)
-    shutil.copy2(ROOT / "docs/README.md", SOURCE / "docs/README.md")
+    for page in ("README.md", "start-here.md"):
+        shutil.copy2(ROOT / "docs" / page, SOURCE / "docs" / page)
     shutil.copytree(ROOT / "images", SOURCE / "images", dirs_exist_ok=True)
 
 
